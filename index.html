@@ -69,7 +69,7 @@ input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12
     <div class="stats" role="group" aria-label="เลือกกลุ่มหุ้น">
       <button class="stat" style="--c:#fff" data-v="all" aria-pressed="false"><b id="nAll">–</b><span>หุ้นทั้งหมด</span><small id="nScan">สแกนแล้ว –</small></button>
       <button class="stat" style="--c:var(--grn)" data-v="growth" aria-pressed="true"><b id="nG">–</b><span>หุ้นเติบโต</span></button>
-      <button class="stat" style="--c:var(--amb)" data-v="mom" aria-pressed="false"><b id="nM">–</b><span>หุ้นซิ่ง</span></button>
+      <button class="stat" style="--c:var(--amb)" data-v="mom" aria-pressed="false"><b id="nM">–</b><span>หุ้นซิ่งรายวัน</span></button>
       <button class="stat" style="--c:var(--blue)" data-v="div" aria-pressed="false"><b id="nD">–</b><span>หุ้นปันผล</span></button>
     </div>
     <div id="bar"><i></i></div>
@@ -140,7 +140,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 </section>
 <footer class="wrap">
   <p><b>เครื่องมือคัดกรอง ไม่ใช่คำแนะนำการลงทุน</b> — ระบบสแกนหุ้นทุกตัวใน NYSE + NASDAQ (รวมหุ้นต่างประเทศ ADR) อัตโนมัติจาก Finnhub วนอัปเดตทั้งวัน จัดกลุ่มเฉพาะบริษัทมูลค่าตลาด 2,000 ล้านดอลลาร์ขึ้นไป “หุ้นซิ่ง” ความเสี่ยงสูง ตรวจสอบเองทุกครั้ง · หุ้นไทย (SET) ยังไม่มีข้อมูล</p>
-  <p>Charlie Munger × MARK1991 · เวอร์ชัน 7</p>
+  <p>Charlie Munger × MARK1991 · เวอร์ชัน 8</p>
 </footer>
 
 <style>
@@ -167,7 +167,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 {
 const API='https://idnyqaexgwqtdwyuwuyl.supabase.co/rest/v1/mg_stocks';
 const KEY='sb_publishable_jHp5PGk_gF-aGcgyyqkDFw_LzgKSwTc';
-const COLS='symbol,name,logo,country,exchange,price,dp,de,roe,nm,gm,cr,eg,pe,beta,dy,mc,rg,r52,r13,po,dg,munger,status,growth,mom,div,nodata,scanned_at';
+const COLS='symbol,name,logo,country,exchange,price,dp,de,roe,nm,gm,cr,eg,pe,beta,dy,mc,rg,r52,r13,po,dg,munger,status,growth,mom,div,nodata,scanned_at,r5,vr,momd,quoted_at';
 const PAGE=60;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -187,7 +187,7 @@ $('#srcs').innerHTML=SRC.map(([t,l])=>'<section><h4>'+esc(t)+'</h4><div>'+l.spli
 
 const V={
  growth:{t:'หุ้นเติบโต',d:'รายได้และกำไรโตเร็ว ROE สูง หนี้ไม่เกินตัว',c:'var(--grn)',q:'growth=not.is.null&order=growth.desc',sc:'growth',km:[['รายได้โต','rg','%',0],['EPS โต 5ปี','eg','%',0],['ROE','roe','%',0]]},
- mom:{t:'หุ้นซิ่ง',d:'ราคาวิ่งแรงรอบ 3–12 เดือน ใกล้จุดสูงสุดเดิม — เสี่ยงสูง อย่าเมากระแส',c:'var(--amb)',q:'mom=not.is.null&order=mom.desc',sc:'mom',km:[['52 สัปดาห์','r52','%',0],['13 สัปดาห์','r13','%',0],['Beta','beta','',2]]},
+ mom:{t:'หุ้นซิ่งรายวัน',d:'วันทำการล่าสุดบวกแรง 3% ขึ้นไป หรือ 5 วันบวก 8% ขึ้นไป วอลุ่มเข้า · บริษัท 1,000 ล้าน$ ขึ้นไป — เสี่ยงสูง อย่าเมากระแส',c:'var(--amb)',q:'momd=not.is.null&order=momd.desc',sc:'momd',km:[['วันนี้','dp','%',1],['5 วัน','r5','%',0],['วอลุ่ม','vr','×',1]]},
  div:{t:'หุ้นปันผล',d:'ปันผลสูง จ่ายไม่เกินกำลัง ปันผลโตต่อเนื่อง',c:'var(--blue)',q:'div=not.is.null&order=div.desc',sc:'div',km:[['ปันผล','dy','%',1],['Payout','po','%',0],['ปันผลโต 5ปี','dg','%',0]]},
  all:{t:'หุ้นทั้งหมด · คะแนนมังเกอร์',d:'บริษัทใหญ่ทั้งตลาด เรียงตามกฎ 3 ข้อ: หนี้ คุณภาพ ราคา',c:'var(--ink)',q:'mc=gte.2000&nodata=is.false&order=munger.desc',sc:'munger',km:[['D/E','de','',2],['ROE','roe','%',0],['P/E','pe','',0]]}
 };
@@ -203,7 +203,7 @@ async function get(qs,count){
 async function cnt(qs){try{return (await get('select=symbol&limit=1&'+qs,true)).total}catch(e){return null}}
 
 async function stats(){
-  const [all,scan,g,m,d]=await Promise.all([cnt(''),cnt('scanned_at=gt.1971-01-01'),cnt('growth=not.is.null'),cnt('mom=not.is.null'),cnt('div=not.is.null')]);
+  const [all,scan,g,m,d]=await Promise.all([cnt(''),cnt('scanned_at=gt.1971-01-01'),cnt('growth=not.is.null'),cnt('momd=not.is.null'),cnt('div=not.is.null')]);
   $('#nAll').textContent=all==null?'–':all.toLocaleString();
   $('#nScan').textContent='สแกนแล้ว '+(scan==null?'–':scan.toLocaleString());
   $('#nG').textContent=g??'–';$('#nM').textContent=m??'–';$('#nD').textContent=d??'–';
@@ -264,10 +264,10 @@ $('#grid').addEventListener('click',e=>{
   const de=num(r.de),roe=num(r.roe),pe=num(r.pe),b=num(r.beta);
   $('#det').innerHTML='<div class="shh"><div class="id">'+logo(r)+'<div><h2 id="dt">'+esc(r.symbol)+'</h2><div class="note">'+esc(r.name||'')+(r.country?' · '+esc(r.country):'')+(r.exchange?' · '+esc(r.exchange):'')+'</div><b style="color:'+sc+';font-size:13px">'+lb+(r.nodata?'':' · มังเกอร์ '+r.munger+'/100')+'</b></div></div><button class="x" data-close aria-label="ปิด">✕</button></div>'+
    (r.nodata?'<p class="note">ไม่มีข้อมูลงบการเงินของหุ้นตัวนี้</p>':
-   '<div class="chips">'+ch('หุ้นเติบโต',r.growth,num(r.growth)>=60,false,0,'/100')+ch('หุ้นซิ่ง',r.mom,false,num(r.mom)>=60,0,'/100')+ch('หุ้นปันผล',r.div,num(r.div)>=60,false,0,'/100')+'</div>'+
+   '<div class="chips">'+ch('หุ้นเติบโต',r.growth,num(r.growth)>=60,false,0,'/100')+ch('หุ้นซิ่งรายวัน',r.momd,false,num(r.momd)>=60,0,'/100')+ch('5 วัน',r.r5,num(r.r5)>0,num(r.r5)<0,1,'%')+ch('วอลุ่ม/ปกติ',r.vr,false,num(r.vr)>=1.5,1,'×')+ch('หุ้นปันผล',r.div,num(r.div)>=60,false,0,'/100')+'</div>'+
    '<div class="chips">'+ch('ราคา ($)',r.price,false,false,2)+ch('วันนี้',r.dp,num(r.dp)>=0,num(r.dp)<0,2,'%')+ch('หนี้ต่อทุน D/E',de,de!=null&&de<=0.5,de!=null&&de>0.5,2)+ch('ROE',roe,roe>=15,roe!=null&&roe<10,1,'%')+ch('กำไรสุทธิ',r.nm,num(r.nm)>=10,num(r.nm)<5,1,'%')+ch('รายได้โต',r.rg,num(r.rg)>=10,num(r.rg)<0,1,'%')+ch('EPS โต 5 ปี',r.eg,num(r.eg)>=10,num(r.eg)<0,1,'%')+ch('P/E',pe,pe>0&&pe<=25,pe!=null&&(pe<=0||pe>40))+ch('ราคา 52 สัปดาห์',r.r52,num(r.r52)>0,num(r.r52)<0,1,'%')+ch('Beta',b,b!=null&&b<=1.2,b>1.6,2)+ch('ปันผล',r.dy,num(r.dy)>=3,false,2,'%')+ch('มูลค่าตลาด (ล้าน $)',r.mc,false,false,0)+'</div>')+
    '<h3 style="font-size:17px">ค้นหาข่าวและโซเชียล</h3><div class="links">'+links(r.symbol)+'</div>'+
-   '<p class="note">สแกนล่าสุด '+(r.scanned_at&&r.scanned_at>'1971'?esc(new Date(r.scanned_at).toLocaleString('th-TH')):'–')+' · ไม่ใช่คำแนะนำการลงทุน</p>';
+   '<p class="note">ราคาอัปเดต '+(r.quoted_at?esc(new Date(r.quoted_at).toLocaleString('th-TH')):'–')+' · งบสแกนล่าสุด '+(r.scanned_at&&r.scanned_at>'1971'?esc(new Date(r.scanned_at).toLocaleString('th-TH')):'–')+' · ไม่ใช่คำแนะนำการลงทุน</p>';
   lastFocus=document.activeElement;$('#ov').hidden=false;$('#det').querySelector('[data-close]').focus();
 });
 
