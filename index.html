@@ -39,7 +39,9 @@ input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12
 .mono span{position:relative;z-index:1}
 .hero h1{font-size:clamp(22px,4.6vw,38px)}
 .hero h1 em{font-style:normal;color:var(--amb)}
-.brand{flex-wrap:wrap}.wm{margin-inline-start:auto;display:grid;line-height:.9;font:400 clamp(26px,4.4vw,48px)/.9 Figtree,sans-serif;letter-spacing:.01em;color:#e9edf2;text-align:end;padding-bottom:6px;border-bottom:2px solid #e9edf2;min-width:180px}
+.brand{flex-wrap:wrap}.wmb{margin-inline-start:auto;display:flex;align-items:flex-end;gap:12px}.emb{width:clamp(60px,7vw,88px);height:auto;flex:none}
+@media(max-width:600px){.wmb{width:100%;margin-top:4px}.emb{width:52px}}
+.wm{display:grid;line-height:.9;font:400 clamp(26px,4.4vw,48px)/.9 Figtree,sans-serif;letter-spacing:.01em;color:#e9edf2;text-align:end;padding-bottom:6px;border-bottom:2px solid #e9edf2;min-width:180px}
 @media(max-width:600px){.wm{font-size:24px;min-width:0;width:100%;text-align:start;border-bottom-width:1px;margin-top:4px}}
 .hero p{margin:4px 0 0;color:#aab3c2;font-size:14px}
 .rules{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -64,7 +66,7 @@ input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12
         <h1>CHARLIE MUNGER <em>×</em> MARK1991</h1>
         <p>คัดหุ้นทั้งตลาดด้วยแนวคิดชาร์ลี มังเกอร์ · “คนฉลาดล้มได้สามทาง — เหล้า ผู้หญิง และหนี้ก้อนโต”</p>
       </div>
-      <div class="wm" aria-hidden="true"><span>CHARLIE</span><span>MUNGER</span></div>
+      <div class="wmb"><svg class="emb" viewBox="0 0 120 120" role="img" aria-label="โลโก้ Charlie Munger × MARK1991"><defs><path id="embr" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><circle cx="60" cy="60" r="58" fill="#0e1116" stroke="#e9edf2" stroke-width="2"/><circle cx="60" cy="60" r="35" fill="none" stroke="#ffb400" stroke-width="1.5"/><text font-family="Figtree,sans-serif" font-weight="600" font-size="10.5" fill="#e9edf2"><textPath href="#embr" textLength="276" lengthAdjust="spacing">CHARLIE MUNGER × MARK1991 ·</textPath></text><g fill="none" stroke="#e9edf2" stroke-width="3.5" stroke-linecap="round"><circle cx="46" cy="58" r="10"/><circle cx="74" cy="58" r="10"/><path d="M56 56q4-5 8 0M36 55l-7-4M84 55l7-4"/></g><text x="60" y="86" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="#ffb400">CM</text></svg><div class="wm" aria-hidden="true"><span>CHARLIE</span><span>MUNGER</span></div></div>
     </div>
     <div class="rules">
       <span class="rule" style="--c:var(--red)"><i></i>หนี้ก้อนโต → D/E เกินเพดาน ตกรอบ</span>
@@ -148,7 +150,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 </section>
 <footer class="wrap">
   <p><b>เครื่องมือคัดกรอง ไม่ใช่คำแนะนำการลงทุน</b> — ระบบสแกนหุ้นทุกตัวใน NYSE + NASDAQ (รวมหุ้นต่างประเทศ ADR) อัตโนมัติจาก Finnhub วนอัปเดตทั้งวัน จัดกลุ่มเฉพาะบริษัทมูลค่าตลาด 2,000 ล้านดอลลาร์ขึ้นไป “หุ้นซิ่ง” ความเสี่ยงสูง ตรวจสอบเองทุกครั้ง · หุ้นไทย (SET) ยังไม่มีข้อมูล</p>
-  <p>Charlie Munger × MARK1991 · เวอร์ชัน 12</p>
+  <p>Charlie Munger × MARK1991 · เวอร์ชัน 13</p>
 </footer>
 
 <style>
