@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MUNGER×MARK">
 <title>Charlie Munger × MARK1991</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <meta name="claude:search" content="เว็บแอปคัดหุ้นทั้งตลาดสหรัฐฯ ด้วยแนวคิดชาร์ลี มังเกอร์ ระบบสแกนอัตโนมัติฝั่งเซิร์ฟเวอร์ แตะหุ้นเติบโต หุ้นซิ่ง หุ้นปันผล แล้วเห็นรายชื่อทันที แสดงเป็นการ์ดแถวละ 3 ตัวพร้อมโลโก้ คะแนน ราคา และค้นหาหุ้นได้ Global stock screener.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
@@ -28,6 +29,7 @@ input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12
 </style>
 </head>
 <body>
+<div id="mbar" hidden></div>
 
 <style>
 .hero{background:var(--night);color:#fff;padding:18px 0 16px}
@@ -140,7 +142,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 </section>
 <footer class="wrap">
   <p><b>เครื่องมือคัดกรอง ไม่ใช่คำแนะนำการลงทุน</b> — ระบบสแกนหุ้นทุกตัวใน NYSE + NASDAQ (รวมหุ้นต่างประเทศ ADR) อัตโนมัติจาก Finnhub วนอัปเดตทั้งวัน จัดกลุ่มเฉพาะบริษัทมูลค่าตลาด 2,000 ล้านดอลลาร์ขึ้นไป “หุ้นซิ่ง” ความเสี่ยงสูง ตรวจสอบเองทุกครั้ง · หุ้นไทย (SET) ยังไม่มีข้อมูล</p>
-  <p>Charlie Munger × MARK1991 · เวอร์ชัน 8</p>
+  <p>Charlie Munger × MARK1991 · เวอร์ชัน 9</p>
 </footer>
 
 <style>
@@ -195,7 +197,7 @@ const LBL={pass:['ผ่านเกณฑ์มังเกอร์','var(--gr
 let view='growth',offset=0,rows=[],term='',tq=null;
 
 async function get(qs,count){
-  const r=await fetch(API+'?'+qs,{headers:Object.assign({apikey:KEY},count?{Prefer:'count=exact'}:{})});
+  const r=await fetch(API+'?'+qs,{headers:Object.assign({apikey:KEY,Authorization:'Bearer '+(window.mgToken||KEY)},count?{Prefer:'count=exact'}:{})});
   if(!r.ok)throw new Error('HTTP '+r.status);
   const total=count?Number((r.headers.get('content-range')||'').split('/')[1]):null;
   return {data:await r.json(),total};
@@ -272,9 +274,33 @@ $('#grid').addEventListener('click',e=>{
 });
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-stats();load(true);
-setInterval(stats,120000);
+window.mgStart=()=>{stats();load(true);setInterval(stats,120000)};
 }
-</script>
+<style>
+#gate{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;display:flex;justify-content:center;padding:20px 16px}
+#gate[hidden]{display:none}
+#gbox{width:100%;max-width:440px;display:grid;gap:14px;align-content:start}
+.gh{display:flex;gap:12px;align-items:center;background:var(--night);color:#fff;border-radius:18px;padding:14px}
+.gh h2{font-size:20px}.gh em{font-style:normal;color:var(--amb)}.gh .note{color:#aab3c2}
+.gt{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);padding:5px;border-radius:14px}
+.gt [aria-selected=true]{background:var(--night);color:#fff}
+.gf{display:grid;gap:10px}.gf label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.gf textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--card);font:inherit}
+.gf details{font-size:14px}.gf summary{cursor:pointer;min-height:32px;color:var(--mut)}
+.gp{background:var(--blue);color:#fff}
+.gl{background:none;color:var(--blue);text-decoration:underline;font-weight:600;min-height:40px}
+.gok{background:color-mix(in srgb,var(--grn) 15%,transparent);color:var(--grn);padding:12px;border-radius:12px;margin:0;font-weight:700}
+.gbad{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red);padding:12px;border-radius:12px;margin:0;font-weight:700}
+.gpay{background:var(--card);border-radius:14px;padding:12px;display:grid;gap:4px}
+.gid{margin:0;background:var(--card);border-radius:14px;padding:12px}
+#mbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;font-size:13px;padding:6px 16px;background:#1b212b;color:#fff}
+#mbar[hidden]{display:none}#mbar span{margin-inline-end:auto}#mbar button{min-height:34px;font-size:13px;padding:0 12px}
+.gm{background:var(--bg);border-radius:14px;padding:10px 12px;display:grid;gap:8px}
+.ga2,.gsl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gsl span{font-size:13px;font-weight:700;width:100%}
+.ga{background:var(--bg);border-radius:14px;padding:6px 12px}.ga summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+</style>
+<div id="gate"><div id="gbox"><p class="note">กำลังตรวจสอบสมาชิก…</p></div></div>
+<div class="ov" id="adm" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="admt" id="admb"></div></div>
+<script src="gate.js"></script>
 </body>
 </html>
