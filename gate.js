@@ -26,17 +26,20 @@ function viewAuth(tab){
   tab=tab||'login';const p=loadP();
   box(head+'<div class="gt" role="tablist"><button role="tab" aria-selected="'+(tab==='login')+'" data-tab="login">เข้าสู่ระบบ</button><button role="tab" aria-selected="'+(tab==='signup')+'" data-tab="signup">สมัครสมาชิก</button></div>'+
   (tab==='login'?
-   '<form id="fLogin" class="gf"><label>อีเมล<input name="email" type="email" required autocomplete="email" value="'+esc(p.email||'')+'"></label><button class="gp">ส่งรหัส OTP ไปที่อีเมล</button></form>':
+   '<form id="fLogin" class="gf"><label>อีเมลสมาชิก<input name="email" type="email" required autocomplete="email" value="'+esc(p.email||'')+'"></label><button class="gp">ส่งเลข OTP ไปที่อีเมล</button></form>'+'<details class="ga"><summary>เข้าสู่ระบบโฮสต์ (TMG01)</summary><form id="fHost" class="gf"><label>รหัสโฮสต์<input name="code" type="password" inputmode="numeric" required autocomplete="current-password"></label><button class="gp">เข้าหลังบ้านโฮสต์</button></form></details>':
    '<form id="fSign" class="gf"><label>ชื่อ-นามสกุลจริง<input name="name" required autocomplete="name" value="'+esc(p.name||'')+'"></label><label>อีเมล<input name="email" type="email" required autocomplete="email" value="'+esc(p.email||'')+'"></label><label>เบอร์มือถือ<input name="phone" type="tel" required inputmode="tel" placeholder="08xxxxxxxx" autocomplete="tel" value="'+esc(p.phone||'')+'"></label>'+
-   '<details><summary>ฉันคือโฮสต์ (สมัครคนแรก)</summary><label>รหัสตั้งโฮสต์<input name="setup" autocomplete="off" placeholder="HOST-XXXXXX"></label></details>'+
-   '<button class="gp">ส่งรหัส OTP ไปที่อีเมล</button><p class="note">ยืนยัน 2 ขั้น: OTP อีเมล และ OTP มือถือ · สมัครแล้วรอโฮสต์อนุมัติ</p></form>')+
+   '<button class="gp">ส่งเลข OTP ไปที่อีเมล</button><p class="note">ยืนยันด้วยเลข OTP ทางอีเมล → ล็อกอินได้ → แนบสลิปค่าบริการ → โฮสต์อนุมัติแล้วจึงใช้แอปได้</p></form>')+
   '<p id="gmsg" class="note" role="status"></p>');
   G.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>viewAuth(b.dataset.tab));
   const fl=$('#fLogin');if(fl)fl.onsubmit=async e=>{e.preventDefault();const email=fl.email.value.trim();saveP(Object.assign(loadP(),{email,mode:'login'}));msg('กำลังส่งรหัส…');
     const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
     if(error)return msg(errTh(error),true);viewOtp(email,'login')};
+  const fh=$('#fHost');if(fh)fh.onsubmit=async e=>{e.preventDefault();msg('กำลังตรวจรหัส…');
+    try{const r=await fetch(URL0+'/functions/v1/mg-host-login',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({code:fh.code.value})});const j=await r.json();
+      if(!r.ok)return msg(j.error||'รหัสโฮสต์ไม่ถูกต้อง',true);
+      const {error}=await sb.auth.setSession({access_token:j.access_token,refresh_token:j.refresh_token});if(error)return msg(error.message,true);await route()}catch(err){msg('เชื่อมต่อไม่ได้',true)}};
   const fs=$('#fSign');if(fs)fs.onsubmit=async e=>{e.preventDefault();
-    const o={name:fs.name.value.trim(),email:fs.email.value.trim(),phone:fs.phone.value.trim(),setup:fs.setup.value.trim(),mode:'signup'};
+    const o={name:fs.name.value.trim(),email:fs.email.value.trim(),phone:fs.phone.value.trim(),mode:'signup'};
     if(!/^(\+?66|0)[0-9]{8,9}$/.test(o.phone.replace(/[^0-9+]/g,'')))return msg('เบอร์มือถือไม่ถูกต้อง',true);
     saveP(o);msg('กำลังส่งรหัส…');
     const {error}=await sb.auth.signInWithOtp({email:o.email,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname,data:{full_name:o.name}}});
@@ -44,8 +47,8 @@ function viewAuth(tab){
 }
 
 function viewOtp(email,mode){
-  box(head+'<h3>ขั้นที่ 1 · ยืนยันอีเมล</h3><p class="note">ส่งรหัส OTP ไปที่ <b>'+esc(email)+'</b> แล้ว (ดูในกล่องจดหมายขยะด้วย) · ใส่รหัส หรือกดลิงก์ในอีเมลก็ได้</p>'+
-  '<form id="fOtp" class="gf"><label>รหัส OTP จากอีเมล<input name="otp" inputmode="numeric" autocomplete="one-time-code" required maxlength="10"></label><button class="gp">ยืนยัน</button></form>'+
+  box(head+'<h3>ขั้นที่ 1 · ยืนยันอีเมล</h3><p class="note">ส่งเลข OTP ไปที่ <b>'+esc(email)+'</b> แล้ว (ดูในกล่องจดหมายขยะด้วย)</p>'+
+  '<form id="fOtp" class="gf"><label>เลข OTP จากอีเมล<input name="otp" inputmode="numeric" autocomplete="one-time-code" required maxlength="10"></label><button class="gp">ยืนยัน</button></form>'+
   '<button class="gl" id="gBack">← กลับ / แก้อีเมล</button><p id="gmsg" class="note" role="status"></p>');
   $('#gBack').onclick=()=>viewAuth(mode);
   $('#fOtp').onsubmit=async e=>{e.preventDefault();msg('กำลังตรวจ…');
@@ -69,15 +72,15 @@ function viewPhone(){
 async function register(){
   const p=loadP();
   if(!p.name||!p.phone)return viewProfile();
-  const {data,error}=await sb.rpc('mg_register',{p_name:p.name,p_phone:p.phone,p_setup:p.setup||null});
+  const {data,error}=await sb.rpc('mg_register',{p_name:p.name,p_phone:p.phone,p_setup:null});
   if(error){msg(errTh(error),true);if(/โฮสต์/.test(error.message)){p.setup='';saveP(p)}return}
   saveP({email:p.email});await route();
 }
 
 function viewProfile(){
   const p=loadP();
-  box(head+'<h3>กรอกข้อมูลสมาชิก</h3><form id="fPf" class="gf"><label>ชื่อ-นามสกุลจริง<input name="name" required value="'+esc(p.name||'')+'"></label><label>เบอร์มือถือ<input name="phone" type="tel" required value="'+esc(p.phone||'')+'"></label><details><summary>ฉันคือโฮสต์ (สมัครคนแรก)</summary><label>รหัสตั้งโฮสต์<input name="setup" autocomplete="off"></label></details><button class="gp">ถัดไป</button></form><button class="gl" data-out>ออกจากระบบ</button><p id="gmsg" class="note" role="status"></p>');
-  $('#fPf').onsubmit=e=>{e.preventDefault();const f=e.target;saveP(Object.assign(p,{name:f.name.value.trim(),phone:f.phone.value.trim(),setup:f.setup.value.trim()}));viewPhone()};
+  box(head+'<h3>กรอกข้อมูลสมาชิก</h3><form id="fPf" class="gf"><label>ชื่อ-นามสกุลจริง<input name="name" required value="'+esc(p.name||'')+'"></label><label>เบอร์มือถือ<input name="phone" type="tel" required value="'+esc(p.phone||'')+'"></label><button class="gp">ถัดไป</button></form><button class="gl" data-out>ออกจากระบบ</button><p id="gmsg" class="note" role="status"></p>');
+  $('#fPf').onsubmit=e=>{e.preventDefault();const f=e.target;saveP(Object.assign(p,{name:f.name.value.trim(),phone:f.phone.value.trim()}));viewPhone()};
 }
 
 function payBox(){
@@ -89,9 +92,9 @@ function payBox(){
 function viewMember(){
   const m=me.member,exp=m.paid_until&&new Date(m.paid_until)<new Date();
   let h=head+'<p class="gid">'+esc(m.full_name)+(m.code?' · <b>'+esc(m.code)+'</b>':'')+'<br><span class="note">'+esc(m.email)+' · '+esc(m.phone)+(me.phone_verified?' ✓':' (เบอร์ยังไม่ยืนยัน)')+'</span></p>';
-  if(m.status==='pending')h+='<p class="gok">สมัครเรียบร้อย · รอโฮสต์อนุมัติ</p><p class="note">เมื่ออนุมัติแล้ว จะได้รหัสสมาชิก TMG และแนบสลิปค่าบริการได้</p>';
+  if(m.status==='pending')h+='<p class="gok">สมัครเรียบร้อย · แนบสลิปค่าบริการ แล้วรอโฮสต์อนุมัติ</p>'+payBox();
   else if(m.status==='rejected')h+='<p class="gbad">โฮสต์ยังไม่อนุมัติการสมัคร'+(m.note?': '+esc(m.note):'')+'</p>';
-  else h+=(exp?'<p class="gbad">สมาชิกหมดอายุ '+th(m.paid_until)+' · แนบสลิปเพื่อต่ออายุ</p>':'<p class="gok">โฮสต์อนุมัติแล้ว · แนบสลิปเพื่อเปิดใช้แอป</p>')+payBox();
+  else h+=(exp?'<p class="gbad">สมาชิกหมดอายุ '+th(m.paid_until)+' · แนบสลิปเพื่อต่ออายุ</p>':'<p class="gok">แนบสลิปเพื่อเปิดใช้แอป</p>')+payBox();
   h+='<button class="gl" id="gRe">รีเฟรชสถานะ</button><button class="gl" data-out>ออกจากระบบ</button><p id="gmsg" class="note" role="status"></p>';
   box(h);
   $('#gRe').onclick=route;
@@ -128,15 +131,16 @@ async function admin(){
   const draw=async()=>{
     const {data,error}=await sb.rpc('mg_admin_list');
     if(error){$('#admb').innerHTML='<p class="gbad">'+esc(error.message)+'</p>';return}
-    const st={pending:'รออนุมัติ',approved:'อนุมัติแล้ว · รอชำระ',active:'ใช้งาน',rejected:'ไม่อนุมัติ'};
-    const waitA=data.filter(x=>x.status==='pending').length,waitS=data.filter(x=>x.slip).length;
+    const st={pending:'สมัครใหม่',approved:'รอชำระ',active:'ใช้งาน',rejected:'ไม่อนุมัติ'};
+    const waitA=data.filter(x=>x.status==='pending'&&!x.slip).length,waitS=data.filter(x=>x.slip).length;
     $('#admb').innerHTML='<div class="shh"><h2 id="admt">จัดการสมาชิก</h2><button class="x" data-acl aria-label="ปิด">✕</button></div>'+
-    '<p class="note">สมาชิก '+data.length+' คน · รออนุมัติ '+waitA+' · สลิปรอตรวจ '+waitS+'</p>'+
-    '<details class="ga"><summary>ตั้งค่าบัญชีรับเงิน / ค่าบริการ</summary><form id="fSet" class="gf"><label>ค่าบริการ (บาท/เดือน)<input name="fee" type="number" value="'+esc(me.fee)+'"></label><label>บัญชีรับเงิน (ธนาคาร เลขบัญชี ชื่อบัญชี)<textarea name="bank" rows="3">'+esc(me.bank||'')+'</textarea></label><button class="gp">บันทึก</button></form></details>'+
+    '<p class="note">สมาชิก '+data.length+' คน · สลิปรออนุมัติ '+waitS+' · สมัครแต่ยังไม่แนบสลิป '+waitA+'</p>'+
+    '<details class="ga"><summary>ตั้งค่าบัญชีรับเงิน / ค่าบริการ</summary><form id="fSet" class="gf"><label>ค่าบริการ (บาท/เดือน)<input name="fee" type="number" value="'+esc(me.fee)+'"></label><label>บัญชีรับเงิน (ธนาคาร เลขบัญชี ชื่อบัญชี)<textarea name="bank" rows="3">'+esc(me.bank||'')+'</textarea></label><button class="gp">บันทึก</button></form><form id="fCode" class="gf"><label>เปลี่ยนรหัสโฮสต์ (อย่างน้อย 8 ตัว)<input name="code" type="password" minlength="8" required autocomplete="new-password"></label><button class="gp">เปลี่ยนรหัสโฮสต์</button></form></details>'+
     data.map(x=>'<div class="gm"><div><b>'+esc(x.code||'—')+'</b> '+esc(x.full_name)+(x.role==='host'?' · โฮสต์':'')+'<div class="note">'+esc(x.email)+' · '+esc(x.phone)+(x.phone_verified?' ✓':' (เบอร์ยังไม่ยืนยัน)')+'<br>'+esc(st[x.status]||x.status)+(x.paid_until?' · ถึง '+th(x.paid_until):'')+' · สมัคร '+th(x.created_at)+'</div></div>'+
-      (x.role!=='host'&&x.status==='pending'?'<div class="ga2"><button class="gp" data-ap="'+x.user_id+'">อนุมัติ</button><button data-rj="'+x.user_id+'">ไม่อนุมัติ</button></div>':'')+
-      (x.slip?'<div class="gsl"><span>สลิป '+esc(x.slip.amount)+' บาท · '+th(x.slip.created_at)+'</span><button data-sv="'+esc(x.slip.slip_path)+'">ดูสลิป</button><button class="gp" data-pc="'+x.slip.id+'">ยอดถูกต้อง เปิดใช้ 1 เดือน</button><button data-px="'+x.slip.id+'">ยอดไม่ถูก</button></div>':'')+'</div>').join('');
+      (x.role!=='host'&&x.status!=='rejected'&&!x.slip&&x.status!=='active'?'<div class="ga2"><span class="note">ยังไม่แนบสลิป</span><button data-rj="'+x.user_id+'">ไม่อนุมัติ</button></div>':'')+
+      (x.slip?'<div class="gsl"><span>สลิป '+esc(x.slip.amount)+' บาท · '+th(x.slip.created_at)+'</span><button data-sv="'+esc(x.slip.slip_path)+'">ดูสลิป</button><button class="gp" data-pc="'+x.slip.id+'">ยอดถูกต้อง · อนุมัติ เปิดใช้ 1 เดือน</button><button data-px="'+x.slip.id+'">ยอดไม่ถูก</button></div>':'')+'</div>').join('');
     $('#fSet').onsubmit=async e=>{e.preventDefault();const f=e.target;const {error}=await sb.rpc('mg_set_settings',{p_bank:f.bank.value.trim(),p_fee:Number(f.fee.value)||null});if(error)return alertish(error.message);me.fee=Number(f.fee.value)||me.fee;me.bank=f.bank.value.trim();draw()};
+    $('#fCode').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:e.target.code.value});if(error)return alertish(error.message);e.target.reset();const p=document.createElement('p');p.className='gok';p.textContent='เปลี่ยนรหัสโฮสต์แล้ว';$('#admb').prepend(p)};
   };
   const alertish=t=>{const p=document.createElement('p');p.className='gbad';p.textContent=t;$('#admb').prepend(p)};
   $('#admb').onclick=async e=>{const t=e.target;
