@@ -39,6 +39,8 @@ input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12
 .mono span{position:relative;z-index:1}
 .hero h1{font-size:clamp(22px,4.6vw,38px)}
 .hero h1 em{font-style:normal;color:var(--amb)}
+.brand{flex-wrap:wrap}.wm{margin-inline-start:auto;display:grid;line-height:.9;font:400 clamp(26px,4.4vw,48px)/.9 Figtree,sans-serif;letter-spacing:.01em;color:#e9edf2;text-align:end;padding-bottom:6px;border-bottom:2px solid #e9edf2;min-width:180px}
+@media(max-width:600px){.wm{font-size:24px;min-width:0;width:100%;text-align:start;border-bottom-width:1px;margin-top:4px}}
 .hero p{margin:4px 0 0;color:#aab3c2;font-size:14px}
 .rules{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .rule{display:flex;align-items:center;gap:8px;background:#1b212b;border-radius:99px;padding:6px 12px 6px 8px;font-size:13px}
@@ -62,6 +64,7 @@ input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12
         <h1>CHARLIE MUNGER <em>×</em> MARK1991</h1>
         <p>คัดหุ้นทั้งตลาดด้วยแนวคิดชาร์ลี มังเกอร์ · “คนฉลาดล้มได้สามทาง — เหล้า ผู้หญิง และหนี้ก้อนโต”</p>
       </div>
+      <div class="wm" aria-hidden="true"><span>CHARLIE</span><span>MUNGER</span></div>
     </div>
     <div class="rules">
       <span class="rule" style="--c:var(--red)"><i></i>หนี้ก้อนโต → D/E เกินเพดาน ตกรอบ</span>
@@ -114,10 +117,13 @@ input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12
 .km{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mut)}
 .km b{display:block;color:var(--ink);font-size:14px}
 .st{font-size:13px;font-weight:800;color:var(--s)}
+.pinb{background:var(--bg);font-size:14px;padding:0 12px;white-space:nowrap}.pinb[aria-pressed=true]{background:var(--red);color:#fff}
+#pinS{margin-bottom:18px}
 .empty{grid-column:1/-1;padding:28px 16px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:18px;font-size:14px}
 @media(max-width:600px){.card{padding:9px;gap:6px;border-radius:14px}.ct{flex-direction:column;gap:4px}.rk{position:absolute;top:9px;right:8px;font-size:11px}.lg{width:28px;height:28px;border-radius:8px}.tk{font-size:15px}.card .nm,.km{display:none}.pm{flex-direction:column;align-items:flex-start;gap:6px}.ring{width:42px;height:42px}.ring b{width:32px;height:32px;font-size:13px}.pr b{font-size:14px}.pill{font-size:11px;padding:0 6px}.lt{font-size:10px;padding:1px 5px}.st{font-size:12px}.bh h2{font-size:19px}}
 </style>
 <main class="wrap">
+  <section id="pinS" hidden><div class="bh" style="--c:var(--red)"><div><h2>📌 หุ้นที่ปักหมุด</h2><p>แตะหุ้น แล้วกด “ปักหมุด” เพื่อให้อยู่หน้าแรก</p></div><b id="pinC"></b></div><div class="grid" id="pinG"></div></section>
   <div class="tools"><input id="q" type="search" placeholder="ค้นหาหุ้น เช่น AAPL หรือ Apple" aria-label="ค้นหาหุ้น"></div>
   <div class="bh" id="bh" style="--c:var(--grn)"><div><h2 id="vt">หุ้นเติบโต</h2><p id="vd"></p></div><b id="vc"></b></div>
   <div class="grid" id="grid"><div class="empty">กำลังโหลด…</div></div>
@@ -142,7 +148,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 </section>
 <footer class="wrap">
   <p><b>เครื่องมือคัดกรอง ไม่ใช่คำแนะนำการลงทุน</b> — ระบบสแกนหุ้นทุกตัวใน NYSE + NASDAQ (รวมหุ้นต่างประเทศ ADR) อัตโนมัติจาก Finnhub วนอัปเดตทั้งวัน จัดกลุ่มเฉพาะบริษัทมูลค่าตลาด 2,000 ล้านดอลลาร์ขึ้นไป “หุ้นซิ่ง” ความเสี่ยงสูง ตรวจสอบเองทุกครั้ง · หุ้นไทย (SET) ยังไม่มีข้อมูล</p>
-  <p>Charlie Munger × MARK1991 · เวอร์ชัน 10</p>
+  <p>Charlie Munger × MARK1991 · เวอร์ชัน 11</p>
 </footer>
 
 <style>
@@ -221,7 +227,7 @@ function card(r,i,k){
   const C=V[k],[lb,sc]=LBL[r.status]||LBL.nodata,v=num(r[C.sc]),l=L(r);
   const lt=(x,t)=>'<span class="lt '+(r.nodata?'':l[x]?'ok':'no')+'">'+t+'</span>';
   return '<button class="card" style="--c:'+C.c+';--s:'+sc+'" data-sym="'+esc(r.symbol)+'">'+
-   '<div class="ct"><div class="id">'+logo(r)+'<div><div class="tk">'+esc(r.symbol)+'</div><div class="nm">'+esc(r.name||'')+(r.country?' · '+esc(r.country):'')+'</div></div></div><div class="rk">#'+(i+1)+'</div></div>'+
+   '<div class="ct"><div class="id">'+logo(r)+'<div><div class="tk">'+esc(r.symbol)+'</div><div class="nm">'+esc(r.name||'')+(r.country?' · '+esc(r.country):'')+'</div></div></div><div class="rk">'+(pins.has(r.symbol)?'📌 ':'')+'#'+(i+1)+'</div></div>'+
    '<div class="pm"><div class="ring" style="--p:'+(v||0)+'"><b>'+(v==null?'–':v)+'</b></div>'+
    '<div class="pr"><b>'+(num(r.price)==null?'–':esc(num(r.price).toFixed(2)))+'</b>'+(num(r.dp)==null?'':'<span class="pill '+(num(r.dp)>=0?'up':'dn')+'">'+(num(r.dp)>=0?'+':'')+esc(num(r.dp).toFixed(2))+'%</span>')+'</div></div>'+
    '<div class="lights">'+lt('debt','หนี้')+lt('qual','คุณภาพ')+lt('hype','ราคา')+'</div>'+
@@ -257,24 +263,34 @@ function links(sym){
 let lastFocus=null;
 function closeOv(){$('#ov').hidden=true;if(lastFocus)lastFocus.focus()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
-$('#ov').addEventListener('click',e=>{if(e.target===$('#ov')||e.target.closest('[data-close]'))closeOv()});
-$('#grid').addEventListener('click',e=>{
+$('#ov').addEventListener('click',e=>{const pb=e.target.closest('[data-pin]');if(pb){togglePin(pb.dataset.pin,pb);return}if(e.target===$('#ov')||e.target.closest('[data-close]'))closeOv()});
+let pins=new Set(),pinRows=[];
+const PIN='https://idnyqaexgwqtdwyuwuyl.supabase.co/rest/v1/mg_pins';
+const hdr=x=>Object.assign({apikey:KEY,Authorization:'Bearer '+(window.mgToken||KEY)},x||{});
+async function loadPins(){try{const p=await fetch(PIN+'?select=symbol&order=created_at.desc',{headers:hdr()}).then(r=>r.json());pins=new Set((Array.isArray(p)?p:[]).map(x=>x.symbol));
+  if(pins.size){const s=[...pins].map(x=>'"'+x.replace(/"/g,'')+'"').join(',');pinRows=(await get('select='+COLS+'&symbol=in.('+encodeURIComponent(s)+')')).data||[];const ord=[...pins];pinRows.sort((a,b)=>ord.indexOf(a.symbol)-ord.indexOf(b.symbol))}else pinRows=[];
+  $('#pinS').hidden=!pinRows.length;$('#pinC').textContent=pinRows.length+' ตัว';$('#pinG').innerHTML=pinRows.map((r,i)=>card(r,i,view)).join('');paint(view)}catch(e){}}
+async function togglePin(sym,btn){const on=pins.has(sym);btn.disabled=true;
+  const r=on?await fetch(PIN+'?symbol=eq.'+encodeURIComponent(sym),{method:'DELETE',headers:hdr()}):await fetch(PIN,{method:'POST',headers:hdr({'Content-Type':'application/json',Prefer:'return=minimal'}),body:JSON.stringify({symbol:sym})});
+  btn.disabled=false;if(!r.ok&&r.status!==409)return;on?pins.delete(sym):pins.add(sym);btn.setAttribute('aria-pressed',String(!on));btn.textContent=on?'📌 ปักหมุด':'📌 ถอนหมุด';loadPins()}
+const onCard=e=>{
   const c=e.target.closest('[data-sym]');if(!c)return;
-  const r=rows.find(x=>x.symbol===c.dataset.sym);if(!r)return;
+  const r=rows.find(x=>x.symbol===c.dataset.sym)||pinRows.find(x=>x.symbol===c.dataset.sym);if(!r)return;
   const [lb,sc]=LBL[r.status]||LBL.nodata;
   const ch=(name,v,good,bad,d=1,u='')=>'<div class="chip '+((v=num(v))==null?'':good?'good':bad?'bad':'')+'">'+name+'<b>'+(v==null?'–':esc(v.toFixed(d))+u)+'</b></div>';
   const de=num(r.de),roe=num(r.roe),pe=num(r.pe),b=num(r.beta);
-  $('#det').innerHTML='<div class="shh"><div class="id">'+logo(r)+'<div><h2 id="dt">'+esc(r.symbol)+'</h2><div class="note">'+esc(r.name||'')+(r.country?' · '+esc(r.country):'')+(r.exchange?' · '+esc(r.exchange):'')+'</div><b style="color:'+sc+';font-size:13px">'+lb+(r.nodata?'':' · มังเกอร์ '+r.munger+'/100')+'</b></div></div><button class="x" data-close aria-label="ปิด">✕</button></div>'+
+  $('#det').innerHTML='<div class="shh"><div class="id">'+logo(r)+'<div><h2 id="dt">'+esc(r.symbol)+'</h2><div class="note">'+esc(r.name||'')+(r.country?' · '+esc(r.country):'')+(r.exchange?' · '+esc(r.exchange):'')+'</div><b style="color:'+sc+';font-size:13px">'+lb+(r.nodata?'':' · มังเกอร์ '+r.munger+'/100')+'</b></div></div><div style="display:flex;gap:6px"><button class="pinb" data-pin="'+esc(r.symbol)+'" aria-pressed="'+pins.has(r.symbol)+'">'+(pins.has(r.symbol)?'📌 ถอนหมุด':'📌 ปักหมุด')+'</button><button class="x" data-close aria-label="ปิด">✕</button></div></div>'+
    (r.nodata?'<p class="note">ไม่มีข้อมูลงบการเงินของหุ้นตัวนี้</p>':
    '<div class="chips">'+ch('หุ้นเติบโต',r.growth,num(r.growth)>=60,false,0,'/100')+ch('หุ้นซิ่งรายวัน',r.momd,false,num(r.momd)>=60,0,'/100')+ch('5 วัน',r.r5,num(r.r5)>0,num(r.r5)<0,1,'%')+ch('วอลุ่ม/ปกติ',r.vr,false,num(r.vr)>=1.5,1,'×')+ch('หุ้นปันผล',r.div,num(r.div)>=60,false,0,'/100')+'</div>'+
    '<div class="chips">'+ch('ราคา ($)',r.price,false,false,2)+ch('วันนี้',r.dp,num(r.dp)>=0,num(r.dp)<0,2,'%')+ch('หนี้ต่อทุน D/E',de,de!=null&&de<=0.5,de!=null&&de>0.5,2)+ch('ROE',roe,roe>=15,roe!=null&&roe<10,1,'%')+ch('กำไรสุทธิ',r.nm,num(r.nm)>=10,num(r.nm)<5,1,'%')+ch('รายได้โต',r.rg,num(r.rg)>=10,num(r.rg)<0,1,'%')+ch('EPS โต 5 ปี',r.eg,num(r.eg)>=10,num(r.eg)<0,1,'%')+ch('P/E',pe,pe>0&&pe<=25,pe!=null&&(pe<=0||pe>40))+ch('ราคา 52 สัปดาห์',r.r52,num(r.r52)>0,num(r.r52)<0,1,'%')+ch('Beta',b,b!=null&&b<=1.2,b>1.6,2)+ch('ปันผล',r.dy,num(r.dy)>=3,false,2,'%')+ch('มูลค่าตลาด (ล้าน $)',r.mc,false,false,0)+'</div>')+
    '<h3 style="font-size:17px">ค้นหาข่าวและโซเชียล</h3><div class="links">'+links(r.symbol)+'</div>'+
    '<p class="note">ราคาอัปเดต '+(r.quoted_at?esc(new Date(r.quoted_at).toLocaleString('th-TH')):'–')+' · งบสแกนล่าสุด '+(r.scanned_at&&r.scanned_at>'1971'?esc(new Date(r.scanned_at).toLocaleString('th-TH')):'–')+' · ไม่ใช่คำแนะนำการลงทุน</p>';
   lastFocus=document.activeElement;$('#ov').hidden=false;$('#det').querySelector('[data-close]').focus();
-});
+};
+$('#grid').addEventListener('click',onCard);$('#pinG').addEventListener('click',onCard);
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.mgStart=()=>{stats();load(true);setInterval(stats,120000)};
+window.mgStart=()=>{stats();load(true);loadPins();setInterval(stats,120000)};
 }
 </script>
 <style>
