@@ -152,17 +152,20 @@ async function admin(){
   $('#admb').innerHTML='<p class="note">กำลังโหลด…</p>';draw();
 }
 
-function ask(t,cb){let d=document.getElementById('gask');if(!d){d=document.createElement('div');d.id='gask';d.className='ov';d.style.zIndex='40';document.body.append(d)}
-  d.innerHTML='<div class="sh" role="alertdialog" aria-modal="true" aria-labelledby="gaskt" style="max-width:400px"><h2 id="gaskt" style="font-size:20px">'+esc(t)+'</h2><div class="ga2" style="justify-content:flex-end"><button id="gaskN" class="gp">ไม่ยืนยัน · อยู่ต่อ</button><button id="gaskY" style="background:var(--red);color:#fff">ยืนยัน · ออก</button></div></div>';
+function ask(t,cb,yl,nl){let d=document.getElementById('gask');if(!d){d=document.createElement('div');d.id='gask';d.className='ov';d.style.zIndex='40';document.body.append(d)}
+  d.innerHTML='<div class="sh" role="alertdialog" aria-modal="true" aria-labelledby="gaskt" style="max-width:400px"><h2 id="gaskt" style="font-size:20px">'+esc(t)+'</h2><div class="ga2" style="justify-content:flex-end"><button id="gaskN" class="gp">'+esc(nl||'ไม่ยืนยัน · อยู่ต่อ')+'</button><button id="gaskY" style="background:var(--red);color:#fff">'+esc(yl||'ยืนยัน · ออก')+'</button></div></div>';
   d.hidden=false;document.getElementById('gaskN').focus();
   document.getElementById('gaskN').onclick=()=>{d.hidden=true;cb(false)};document.getElementById('gaskY').onclick=()=>{d.hidden=true;cb(true)};
   d.onclick=e=>{if(e.target===d){d.hidden=true;cb(false)}}}
+window.mgAsk=ask;
+document.addEventListener('click',e=>{const a=e.target.closest('a[target="_blank"]');if(!a||e.target.closest('#gask'))return;e.preventDefault();e.stopPropagation();
+  ask('ต้องการออกไปเปิดเว็บ '+(a.textContent||'ภายนอก').trim()+' ไหม?',y=>{if(y)window.open(a.href,'_blank','noopener')},'ออกไปเปิดเว็บ','อยู่ในหน้านี้ต่อ')},true);
 let leaving=false,armed=false;
 document.addEventListener('click',e=>{if(e.target.closest('[data-out]'))ask('ยืนยันออกจากระบบ?',async y=>{if(y){leaving=true;await sb.auth.signOut();location.reload()}})});
 const keep=()=>{if(!leaving&&!(history.state&&history.state.mg))history.pushState({mg:1},'')};
 function armBack(){if(armed)return;armed=true;keep();['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,keep,{capture:true,passive:true}));
   addEventListener('popstate',()=>{if(leaving)return;const g=document.getElementById('gask');if(g&&!g.hidden){g.hidden=true;keep();return}
-    const ov=[...document.querySelectorAll('.ov')].find(o=>!o.hidden&&o.id!=='gask');if(ov){ov.hidden=true;keep();return}
+    const ov=[...document.querySelectorAll('.ov')].find(o=>!o.hidden&&o.id!=='gask');if(ov){keep();ask('ต้องการออกจากหน้านี้ไหม?',y=>{if(y)ov.hidden=true},'ออกจากหน้านี้','อยู่ในหน้านี้ต่อ');return}
     ask('ออกจากเว็บแอปจริงไหม?',y=>{if(y){leaving=true;history.back()}else keep()})});
   addEventListener('beforeunload',e=>{if(!leaving&&window.mgToken){e.preventDefault();e.returnValue=''}})}
 sb.auth.onAuthStateChange((ev,s)=>{window.mgToken=s?s.access_token:null;if(ev==='SIGNED_IN'&&G&&!G.hidden)route()});

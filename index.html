@@ -17,6 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#eef0f3,#0b0e13);--card:light-dark(#fff,#151a22);--ink:light-dark(#111418,#eef0f3);--mut:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6ea,#262c36);--red:#e6261f;--blue:#0a5cff;--amb:#ffb400;--grn:#00a05a;--night:#0e1116}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html,body{overscroll-behavior-y:contain}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Figtree,"IBM Plex Sans Thai",sans-serif;font-weight:800;line-height:1.1;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
@@ -150,7 +151,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 </section>
 <footer class="wrap">
   <p><b>เครื่องมือคัดกรอง ไม่ใช่คำแนะนำการลงทุน</b> — ระบบสแกนหุ้นทุกตัวใน NYSE + NASDAQ (รวมหุ้นต่างประเทศ ADR) อัตโนมัติจาก Finnhub วนอัปเดตทั้งวัน จัดกลุ่มเฉพาะบริษัทมูลค่าตลาด 2,000 ล้านดอลลาร์ขึ้นไป “หุ้นซิ่ง” ความเสี่ยงสูง ตรวจสอบเองทุกครั้ง · หุ้นไทย (SET) ยังไม่มีข้อมูล</p>
-  <p>Charlie Munger × MARK1991 · เวอร์ชัน 16</p>
+  <p>Charlie Munger × MARK1991 · เวอร์ชัน 17</p>
 </footer>
 
 <style>
@@ -277,7 +278,7 @@ function links(sym){
 let lastFocus=null;
 function closeOv(){$('#ov').hidden=true;if(lastFocus)lastFocus.focus()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
-$('#ov').addEventListener('click',e=>{const pb=e.target.closest('[data-pin]');if(pb){togglePin(pb.dataset.pin,pb);return}if(e.target===$('#ov')||e.target.closest('[data-close]'))closeOv()});
+$('#ov').addEventListener('click',e=>{const pb=e.target.closest('[data-pin]');if(pb){togglePin(pb.dataset.pin,pb);return}if(e.target.closest('[data-close]'))return closeOv();if(e.target===$('#ov')){if(window.mgAsk)mgAsk('ต้องการออกจากหน้านี้ไหม?',y=>{if(y)closeOv()},'ออกจากหน้านี้','อยู่ในหน้านี้ต่อ');else closeOv()}});
 let pins=new Set(),pinRows=[];
 const PIN='https://idnyqaexgwqtdwyuwuyl.supabase.co/rest/v1/mg_pins';
 const hdr=x=>Object.assign({apikey:KEY,Authorization:'Bearer '+(window.mgToken||KEY)},x||{});
@@ -370,6 +371,6 @@ window.mgStart=()=>{stats();load(true);loadPins();setInterval(stats,120000)};
 </style>
 <div id="gate"><div id="gbox"><p class="note">กำลังตรวจสอบสมาชิก…</p></div></div>
 <div class="ov" id="adm" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="admt" id="admb"></div></div>
-<script src="gate.js?v=15"></script>
+<script src="gate.js?v=17"></script>
 </body>
 </html>
