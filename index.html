@@ -61,12 +61,12 @@ input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12
 <header class="hero">
   <div class="wrap">
     <div class="brand">
-      <div class="mono" aria-hidden="true"><span>CM</span></div>
+      <svg class="emh" viewBox="0 0 120 120" role="img" aria-label="โลโก้ Charlie Munger × MARK1991"><defs><path id="embh" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><circle cx="60" cy="60" r="58" fill="#0e1116" stroke="#e9edf2" stroke-width="2"/><circle cx="60" cy="60" r="35" fill="none" stroke="#ffb400" stroke-width="1.5"/><text font-family="Figtree,sans-serif" font-weight="600" font-size="10.5" fill="#e9edf2"><textPath href="#embh" textLength="276" lengthAdjust="spacing">CHARLIE MUNGER × MARK1991 ·</textPath></text><g fill="none" stroke="#e9edf2" stroke-width="3.5" stroke-linecap="round"><circle cx="46" cy="58" r="10"/><circle cx="74" cy="58" r="10"/><path d="M56 56q4-5 8 0M36 55l-7-4M84 55l7-4"/></g><text x="60" y="86" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="#ffb400">CM</text></svg>
       <div>
         <h1>CHARLIE MUNGER <em>×</em> MARK1991</h1>
         <p>คัดหุ้นทั้งตลาดด้วยแนวคิดชาร์ลี มังเกอร์ · “คนฉลาดล้มได้สามทาง — เหล้า ผู้หญิง และหนี้ก้อนโต”</p>
       </div>
-      <div class="wmb"><svg class="emb" viewBox="0 0 120 120" role="img" aria-label="โลโก้ Charlie Munger × MARK1991"><defs><path id="embr" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><circle cx="60" cy="60" r="58" fill="#0e1116" stroke="#e9edf2" stroke-width="2"/><circle cx="60" cy="60" r="35" fill="none" stroke="#ffb400" stroke-width="1.5"/><text font-family="Figtree,sans-serif" font-weight="600" font-size="10.5" fill="#e9edf2"><textPath href="#embr" textLength="276" lengthAdjust="spacing">CHARLIE MUNGER × MARK1991 ·</textPath></text><g fill="none" stroke="#e9edf2" stroke-width="3.5" stroke-linecap="round"><circle cx="46" cy="58" r="10"/><circle cx="74" cy="58" r="10"/><path d="M56 56q4-5 8 0M36 55l-7-4M84 55l7-4"/></g><text x="60" y="86" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="#ffb400">CM</text></svg><div class="wm" aria-hidden="true"><span>CHARLIE</span><span>MUNGER</span></div></div>
+      <div class="wmb"><div class="wm" aria-hidden="true"><span>CHARLIE</span><span>MUNGER</span></div></div>
     </div>
     <div class="rules">
       <span class="rule" style="--c:var(--red)"><i></i>หนี้ก้อนโต → D/E เกินเพดาน ตกรอบ</span>
@@ -150,7 +150,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 </section>
 <footer class="wrap">
   <p><b>เครื่องมือคัดกรอง ไม่ใช่คำแนะนำการลงทุน</b> — ระบบสแกนหุ้นทุกตัวใน NYSE + NASDAQ (รวมหุ้นต่างประเทศ ADR) อัตโนมัติจาก Finnhub วนอัปเดตทั้งวัน จัดกลุ่มเฉพาะบริษัทมูลค่าตลาด 2,000 ล้านดอลลาร์ขึ้นไป “หุ้นซิ่ง” ความเสี่ยงสูง ตรวจสอบเองทุกครั้ง · หุ้นไทย (SET) ยังไม่มีข้อมูล</p>
-  <p>Charlie Munger × MARK1991 · เวอร์ชัน 14</p>
+  <p>Charlie Munger × MARK1991 · เวอร์ชัน 15</p>
 </footer>
 
 <style>
@@ -168,6 +168,14 @@ footer p{margin:0 0 6px;max-width:90ch}
 .links{display:flex;flex-wrap:wrap;gap:6px}
 .links a{padding:9px 12px;border-radius:10px;background:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
 .note{font-size:13px;color:var(--mut);margin:0}
+.msc{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:16px;padding:12px}.msc div{background:var(--night);color:#fff;border-radius:12px;padding:10px 14px;text-align:center;flex:none}.msc div b{display:block;font:800 34px Figtree;line-height:1;color:var(--amb)}.msc div span{font-size:11px;letter-spacing:.08em}.msc p{margin:0;font-size:14px}.msc small{color:var(--mut)}
+.ah{font-size:19px;margin:4px 0 -4px}
+.mf{display:grid;gap:12px}.mft{display:flex;justify-content:space-between;gap:8px;font-size:15px}.mft b{font-size:17px}.mf i{display:block;height:8px;border-radius:4px;background:linear-gradient(var(--c),var(--c)) 0/var(--w) 100% no-repeat,var(--line);margin:4px 0 2px}.mf small{color:var(--mut);font-size:12px}
+.ms{display:grid}.ms details{border-bottom:1px solid var(--line);padding:10px 0 10px 14px;position:relative}.ms details::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:3px;background:var(--c)}
+.ms summary{cursor:pointer;list-style:none;display:grid;gap:2px;padding-right:26px;position:relative}.ms summary::-webkit-details-marker{display:none}.ms summary::after{content:"⌄";position:absolute;right:4px;top:6px;font-size:20px;color:var(--mut)}.ms details[open] summary::after{content:"⌃"}
+.ms summary span{font-size:13px;color:var(--mut)}.ms summary b{font-size:17px}.ms p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.emh{width:56px;height:56px;flex:none}@media(max-width:600px){.emh{width:46px;height:46px}}
+
 </style>
 <div class="ov" id="ov" hidden>
   <div class="sh" role="dialog" aria-modal="true" aria-labelledby="dt" id="det"></div>
@@ -275,6 +283,35 @@ async function loadPins(){try{const p=await fetch(PIN+'?select=symbol&order=crea
 async function togglePin(sym,btn){const on=pins.has(sym);btn.disabled=true;
   const r=on?await fetch(PIN+'?symbol=eq.'+encodeURIComponent(sym),{method:'DELETE',headers:hdr()}):await fetch(PIN,{method:'POST',headers:hdr({'Content-Type':'application/json',Prefer:'return=minimal'}),body:JSON.stringify({symbol:sym})});
   btn.disabled=false;if(!r.ok&&r.status!==409)return;on?pins.delete(sym):pins.add(sym);btn.setAttribute('aria-pressed',String(!on));btn.textContent=on?'📌 ปักหมุด':'📌 ถอนหมุด';loadPins()}
+const cl=(v,a,b)=>Math.max(0,Math.min(100,(v-a)/(b-a)*100));
+const avg=a=>{a=a.filter(x=>x!=null&&!isNaN(x));return a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length):null};
+const sc=(v,a,b)=>(v=num(v))==null?null:cl(v,a,b);
+function anal(r){
+  const de=num(r.de),cr=num(r.cr),dy=num(r.dy),dg=num(r.dg),po=num(r.po),pe=num(r.pe);
+  const F=[['โอกาสในการเติบโตของธุรกิจ',avg([sc(r.rg,-5,30),sc(r.eg,-5,30)]),'รายได้โต และกำไรต่อหุ้นโต 5 ปี'],
+   ['ผลการดำเนินงานในปัจจุบัน',avg([sc(r.roe,0,30),sc(r.nm,0,30)]),'ROE และอัตรากำไรสุทธิ'],
+   ['ความแข็งแกร่งทางการเงิน',avg([de==null?null:100-cl(de,0,2),cr==null?null:cl(cr,0.5,2.5)]),'หนี้ต่อทุน (D/E) และสภาพคล่อง'],
+   ['การสร้างผลตอบแทนให้ผู้ถือหุ้น',avg([dy==null?null:cl(dy,0,5),dg==null?null:cl(dg,-5,15),sc(r.r52,-30,50)]),'ปันผล ปันผลโต และราคา 52 สัปดาห์'],
+   ['ความสามารถในการแข่งขัน',avg([sc(r.gm,10,70),sc(r.nm,0,30)]),'อัตรากำไรขั้นต้นและสุทธิ (คูเมือง)']];
+  const g='var(--grn)',a='var(--amb)',b='var(--red)',n='#7a828f';
+  const S=[];const add=(t,c,v,why)=>S.push([t,c,v,why]);
+  if(de!=null)add('ระดับหนี้สิน',de<=0.5?g:de<=1?a:b,de<=0.5?'หนี้สินน้อย':de<=1?'หนี้สินปานกลาง':'หนี้ก้อนโต','D/E '+de.toFixed(2)+' · กฎมังเกอร์: หนี้ก้อนโตคือ 1 ใน 3 ทางที่คนฉลาดล้ม (เกิน 1 = เสี่ยง)');
+  if(num(r.rg)!=null)add('รายได้',num(r.rg)>=10?g:num(r.rg)>=0?a:b,num(r.rg)>=10?'รายได้โตเร็ว':num(r.rg)>=0?'รายได้โตช้า':'รายได้ลดลง','รายได้โต '+num(r.rg).toFixed(1)+'% ต่อปี');
+  if(num(r.eg)!=null)add('กำไรต่อหุ้น 5 ปี',num(r.eg)>=10?g:num(r.eg)>=0?a:b,num(r.eg)>=10?'กำไรเติบโตสูง':num(r.eg)>=0?'กำไรโตช้า':'กำไรลดลง','EPS โตเฉลี่ย '+num(r.eg).toFixed(1)+'% ต่อปี ช่วง 5 ปี');
+  if(num(r.roe)!=null)add('อัตราผลตอบแทนผู้ถือหุ้น (ROE)',num(r.roe)>=15?g:num(r.roe)>=10?a:b,num(r.roe)>=15?'สูง':num(r.roe)>=10?'ปานกลาง':'ต่ำ','ROE '+num(r.roe).toFixed(1)+'% · มังเกอร์ชอบธุรกิจที่ใช้ทุนน้อยแต่ทำกำไรได้มาก (15% ขึ้นไป)');
+  if(num(r.nm)!=null)add('อัตรากำไรสุทธิ',num(r.nm)>=15?g:num(r.nm)>=5?a:b,num(r.nm)>=15?'สูง':num(r.nm)>=5?'ปานกลาง':'ต่ำ','กำไรสุทธิ '+num(r.nm).toFixed(1)+'% ของรายได้');
+  if(num(r.gm)!=null)add('อัตรากำไรขั้นต้น',num(r.gm)>=40?g:num(r.gm)>=20?a:b,num(r.gm)>=40?'มีอำนาจตั้งราคา':num(r.gm)>=20?'ปานกลาง':'แข่งขันด้วยราคา','กำไรขั้นต้น '+num(r.gm).toFixed(1)+'% · สูงแปลว่าสินค้ามีคูเมือง ขึ้นราคาได้');
+  if(cr!=null)add('สภาพคล่อง',cr>=1.5?g:cr>=1?a:b,cr>=1.5?'ดีมาก':cr>=1?'พอใช้':'ตึงตัว','Current ratio '+cr.toFixed(2)+' (สินทรัพย์หมุนเวียน ÷ หนี้สินหมุนเวียน)');
+  if(dy!=null&&dy>0)add('การจ่ายเงินปันผล',dg!=null&&dg>0?g:a,dg!=null&&dg>0?'ปันผลเพิ่มขึ้น':'ปันผลทรงตัว/ลดลง','ปันผล '+dy.toFixed(2)+'%'+(dg!=null?' · ปันผลโต '+dg.toFixed(1)+'% ต่อปี':''));
+  else add('การจ่ายเงินปันผล',n,'ไม่จ่ายปันผล','บริษัทนำกำไรไปลงทุนต่อ');
+  if(po!=null&&dy>0)add('สัดส่วนการจ่ายปันผล',po<=60?g:po<=90?a:b,po<=60?'จ่ายไม่เกินกำลัง':po<=90?'จ่ายค่อนข้างสูง':'จ่ายเกินกำไร','Payout '+po.toFixed(0)+'% ของกำไร');
+  if(pe!=null)add('ราคาเทียบกำไร (P/E)',pe>0&&pe<=25?g:pe>0&&pe<=40?a:b,pe<=0?'ขาดทุน':pe<=25?'ราคาสมเหตุสมผล':pe<=40?'ราคาค่อนข้างแพง':'ราคาแพง · ระวังเมากระแส','P/E '+pe.toFixed(1)+' · กฎมังเกอร์: อย่าเมากระแส จ่ายแพงเกินไปทำให้ผลตอบแทนต่ำ');
+  if(num(r.beta)!=null)add('ความผันผวนของราคา',num(r.beta)<=1.2?g:num(r.beta)<=1.6?a:b,num(r.beta)<=1.2?'ผันผวนต่ำ':num(r.beta)<=1.6?'ผันผวนปานกลาง':'ผันผวนสูง','Beta '+num(r.beta).toFixed(2)+' (1 = เท่าตลาด)');
+  const fs=avg(F.map(x=>x[1]));
+  return '<div class="msc"><div><b>'+(r.munger==null?'–':(num(r.munger)/10).toFixed(2))+'</b><span>MUNGER SCORE</span></div><p>'+esc(r.symbol)+' · คะแนนรวม 5 ปัจจัย '+(fs==null?'–':fs+'/100')+'<br><small>คำนวณจากงบการเงินล่าสุด ไม่ใช่คำแนะนำซื้อขาย</small></p></div>'+
+   '<h3 class="ah">Munger Factors</h3><div class="mf">'+F.map(([t,v,d])=>'<div><div class="mft"><span>'+t+'</span><b>'+(v==null?'–':v)+'</b></div><i style="--w:'+(v||0)+'%;--c:'+(v==null?'#7a828f':v>=60?'var(--grn)':v>=40?'var(--amb)':'var(--red)')+'"></i><small>'+d+'</small></div>').join('')+'</div>'+
+   '<h3 class="ah">Munger Signs</h3><div class="ms">'+S.map(([t,c,v,w])=>'<details style="--c:'+c+'"><summary><span>'+t+'</span><b>'+v+'</b></summary><p>'+esc(w)+'</p></details>').join('')+'</div>';
+}
 const onCard=e=>{
   const c=e.target.closest('[data-sym]');if(!c)return;
   const r=rows.find(x=>x.symbol===c.dataset.sym)||pinRows.find(x=>x.symbol===c.dataset.sym);if(!r)return;
@@ -283,7 +320,7 @@ const onCard=e=>{
   const de=num(r.de),roe=num(r.roe),pe=num(r.pe),b=num(r.beta);
   $('#det').innerHTML='<div class="shh"><div class="id">'+logo(r)+'<div><h2 id="dt">'+esc(r.symbol)+'</h2><div class="note">'+esc(r.name||'')+(r.country?' · '+esc(r.country):'')+(r.exchange?' · '+esc(r.exchange):'')+'</div><b style="color:'+sc+';font-size:13px">'+lb+(r.nodata?'':' · มังเกอร์ '+r.munger+'/100')+'</b></div></div><div style="display:flex;gap:6px"><button class="pinb" data-pin="'+esc(r.symbol)+'" aria-pressed="'+pins.has(r.symbol)+'">'+(pins.has(r.symbol)?'📌 ถอนหมุด':'📌 ปักหมุด')+'</button><button class="x" data-close aria-label="ปิด">✕</button></div></div>'+
    (r.nodata?'<p class="note">ไม่มีข้อมูลงบการเงินของหุ้นตัวนี้</p>':
-   '<div class="chips">'+ch('หุ้นเติบโต',r.growth,num(r.growth)>=60,false,0,'/100')+ch('หุ้นซิ่งรายวัน',r.momd,false,num(r.momd)>=60,0,'/100')+ch('5 วัน',r.r5,num(r.r5)>0,num(r.r5)<0,1,'%')+ch('วอลุ่ม/ปกติ',r.vr,false,num(r.vr)>=1.5,1,'×')+ch('หุ้นปันผล',r.div,num(r.div)>=60,false,0,'/100')+'</div>'+
+   anal(r)+'<h3 class="ah">ตัวเลขสำคัญ</h3><div class="chips">'+ch('หุ้นเติบโต',r.growth,num(r.growth)>=60,false,0,'/100')+ch('หุ้นซิ่งรายวัน',r.momd,false,num(r.momd)>=60,0,'/100')+ch('5 วัน',r.r5,num(r.r5)>0,num(r.r5)<0,1,'%')+ch('วอลุ่ม/ปกติ',r.vr,false,num(r.vr)>=1.5,1,'×')+ch('หุ้นปันผล',r.div,num(r.div)>=60,false,0,'/100')+'</div>'+
    '<div class="chips">'+ch('ราคา ($)',r.price,false,false,2)+ch('วันนี้',r.dp,num(r.dp)>=0,num(r.dp)<0,2,'%')+ch('หนี้ต่อทุน D/E',de,de!=null&&de<=0.5,de!=null&&de>0.5,2)+ch('ROE',roe,roe>=15,roe!=null&&roe<10,1,'%')+ch('กำไรสุทธิ',r.nm,num(r.nm)>=10,num(r.nm)<5,1,'%')+ch('รายได้โต',r.rg,num(r.rg)>=10,num(r.rg)<0,1,'%')+ch('EPS โต 5 ปี',r.eg,num(r.eg)>=10,num(r.eg)<0,1,'%')+ch('P/E',pe,pe>0&&pe<=25,pe!=null&&(pe<=0||pe>40))+ch('ราคา 52 สัปดาห์',r.r52,num(r.r52)>0,num(r.r52)<0,1,'%')+ch('Beta',b,b!=null&&b<=1.2,b>1.6,2)+ch('ปันผล',r.dy,num(r.dy)>=3,false,2,'%')+ch('มูลค่าตลาด (ล้าน $)',r.mc,false,false,0)+'</div>')+
    '<h3 style="font-size:17px">ค้นหาข่าวและโซเชียล</h3><div class="links">'+links(r.symbol)+'</div>'+
    '<p class="note">ราคาอัปเดต '+(r.quoted_at?esc(new Date(r.quoted_at).toLocaleString('th-TH')):'–')+' · งบสแกนล่าสุด '+(r.scanned_at&&r.scanned_at>'1971'?esc(new Date(r.scanned_at).toLocaleString('th-TH')):'–')+' · ไม่ใช่คำแนะนำการลงทุน</p>';
@@ -320,6 +357,6 @@ window.mgStart=()=>{stats();load(true);loadPins();setInterval(stats,120000)};
 </style>
 <div id="gate"><div id="gbox"><p class="note">กำลังตรวจสอบสมาชิก…</p></div></div>
 <div class="ov" id="adm" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="admt" id="admb"></div></div>
-<script src="gate.js?v=14"></script>
+<script src="gate.js?v=15"></script>
 </body>
 </html>

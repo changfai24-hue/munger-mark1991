@@ -12,7 +12,7 @@ let started=false,me=null;
 const G=$('#gate');
 const box=h=>{G.hidden=false;$('#gbox').innerHTML=h};
 const msg=(t,bad)=>{const m=$('#gmsg');if(m){m.textContent=t||'';m.style.color=bad?'var(--red)':'var(--mut)'}};
-const head='<div class="gh"><div class="mono" aria-hidden="true"><span>CM</span></div><div><h2>CHARLIE MUNGER <em>×</em> MARK1991</h2><p class="note">สำหรับสมาชิกเท่านั้น</p></div></div>';
+const head='<div class="gh"><svg class="emh" viewBox="0 0 120 120" role="img" aria-label="โลโก้ Charlie Munger × MARK1991"><defs><path id="embg" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><circle cx="60" cy="60" r="58" fill="#0e1116" stroke="#e9edf2" stroke-width="2"/><circle cx="60" cy="60" r="35" fill="none" stroke="#ffb400" stroke-width="1.5"/><text font-family="Figtree,sans-serif" font-weight="600" font-size="10.5" fill="#e9edf2"><textPath href="#embg" textLength="276" lengthAdjust="spacing">CHARLIE MUNGER × MARK1991 ·</textPath></text><g fill="none" stroke="#e9edf2" stroke-width="3.5" stroke-linecap="round"><circle cx="46" cy="58" r="10"/><circle cx="74" cy="58" r="10"/><path d="M56 56q4-5 8 0M36 55l-7-4M84 55l7-4"/></g><text x="60" y="86" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="#ffb400">CM</text></svg><div><h2>CHARLIE MUNGER <em>×</em> MARK1991</h2><p class="note">สำหรับสมาชิกเท่านั้น</p></div></div>';
 const saveP=o=>{try{localStorage.setItem('mg_reg',JSON.stringify(o))}catch(e){}};
 const loadP=()=>{try{return JSON.parse(localStorage.getItem('mg_reg')||'{}')}catch(e){return {}}};
 const errTh=e=>{const m=(e&&e.message)||String(e);
