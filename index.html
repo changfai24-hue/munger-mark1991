@@ -150,7 +150,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 </section>
 <footer class="wrap">
   <p><b>เครื่องมือคัดกรอง ไม่ใช่คำแนะนำการลงทุน</b> — ระบบสแกนหุ้นทุกตัวใน NYSE + NASDAQ (รวมหุ้นต่างประเทศ ADR) อัตโนมัติจาก Finnhub วนอัปเดตทั้งวัน จัดกลุ่มเฉพาะบริษัทมูลค่าตลาด 2,000 ล้านดอลลาร์ขึ้นไป “หุ้นซิ่ง” ความเสี่ยงสูง ตรวจสอบเองทุกครั้ง · หุ้นไทย (SET) ยังไม่มีข้อมูล</p>
-  <p>Charlie Munger × MARK1991 · เวอร์ชัน 15</p>
+  <p>Charlie Munger × MARK1991 · เวอร์ชัน 16</p>
 </footer>
 
 <style>
@@ -174,6 +174,10 @@ footer p{margin:0 0 6px;max-width:90ch}
 .ms{display:grid}.ms details{border-bottom:1px solid var(--line);padding:10px 0 10px 14px;position:relative}.ms details::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:3px;background:var(--c)}
 .ms summary{cursor:pointer;list-style:none;display:grid;gap:2px;padding-right:26px;position:relative}.ms summary::-webkit-details-marker{display:none}.ms summary::after{content:"⌄";position:absolute;right:4px;top:6px;font-size:20px;color:var(--mut)}.ms details[open] summary::after{content:"⌃"}
 .ms summary span{font-size:13px;color:var(--mut)}.ms summary b{font-size:17px}.ms p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.fvt{font-size:12px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:8px;padding:3px 8px;justify-self:start}
+.fv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fv div{background:var(--bg);border-radius:12px;padding:10px}.fv span{display:block;font-size:12px;color:var(--mut)}.fv b{font-size:18px}.fv .fvp b{color:var(--c);font-size:24px}
+.fvd summary{cursor:pointer;font-size:13px;color:var(--blue);min-height:32px}.fvd p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+@media(max-width:600px){.fvt{font-size:10px;padding:2px 5px}.fv b{font-size:15px}.fv .fvp b{font-size:19px}}
 .emh{width:56px;height:56px;flex:none}@media(max-width:600px){.emh{width:46px;height:46px}}
 
 </style>
@@ -242,7 +246,7 @@ function card(r,i,k){
    '<div class="pr"><b>'+(num(r.price)==null?'–':esc(num(r.price).toFixed(2)))+'</b>'+(num(r.dp)==null?'':'<span class="pill '+(num(r.dp)>=0?'up':'dn')+'">'+(num(r.dp)>=0?'+':'')+esc(num(r.dp).toFixed(2))+'%</span>')+'</div></div>'+
    '<div class="lights">'+lt('debt','หนี้')+lt('qual','คุณภาพ')+lt('hype','ราคา')+'</div>'+
    '<div class="km">'+C.km.map(([lab,key,u,d])=>'<span>'+lab+'<b>'+esc(f(r[key],d))+(num(r[key])==null?'':u)+'</b></span>').join('')+'</div>'+
-   '<div class="st">'+lb+'</div></button>';
+   fvTag(r)+'<div class="st">'+lb+'</div></button>';
 }
 function paint(k){$('#grid').innerHTML=rows.length?rows.map((r,i)=>card(r,i,k)).join(''):'<div class="empty">'+(term?'ไม่พบหุ้นที่ค้นหา':'ยังไม่มีหุ้นเข้าเกณฑ์ — ระบบกำลังสแกนรอบแรก ลองใหม่อีกสักครู่')+'</div>'}
 
@@ -286,6 +290,15 @@ async function togglePin(sym,btn){const on=pins.has(sym);btn.disabled=true;
 const cl=(v,a,b)=>Math.max(0,Math.min(100,(v-a)/(b-a)*100));
 const avg=a=>{a=a.filter(x=>x!=null&&!isNaN(x));return a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length):null};
 const sc=(v,a,b)=>(v=num(v))==null?null:cl(v,a,b);
+function fair(r){const p=num(r.price),pe=num(r.pe);if(!p||pe==null||pe<=0)return null;
+  const eps=p/pe,gr=num(r.eg)!=null?num(r.eg):num(r.rg)!=null?num(r.rg):5,g=Math.max(0,Math.min(15,gr)),fpe=Math.min(25,8.5+2*g),fv=eps*fpe;
+  return {p,eps,g,fpe,fv,cheap:fv>=p,pct:fv>=p?(fv-p)/fv*100:(p-fv)/fv*100}}
+function fvTag(r){const f=fair(r);if(!f)return '<div class="fvt" style="--c:#7a828f">ประเมินมูลค่าไม่ได้</div>';
+  return '<div class="fvt" style="--c:'+(f.cheap?'var(--grn)':'var(--red)')+'">'+(f.cheap?'ถูกกว่ามูลค่า ':'แพงกว่ามูลค่า ')+f.pct.toFixed(0)+'%</div>'}
+function fvBox(r){const f=fair(r);if(!f)return '<p class="note">ประเมินมูลค่าเหมาะสมไม่ได้ เพราะบริษัทขาดทุนหรือยังไม่มีข้อมูลกำไร</p>';
+  const c=f.cheap?'var(--grn)':'var(--red)';
+  return '<div class="fv" style="--c:'+c+'"><div><span>ราคาตอนนี้</span><b>$'+f.p.toFixed(2)+'</b></div><div><span>มูลค่าเหมาะสม (ประมาณ)</span><b>$'+f.fv.toFixed(2)+'</b></div><div class="fvp"><span>'+(f.cheap?'ถูกกว่ามูลค่าเหมาะสม':'แพงกว่ามูลค่าเหมาะสม')+'</span><b>'+f.pct.toFixed(2)+'%</b></div></div>'+
+   '<details class="fvd"><summary>คำนวณมูลค่าเหมาะสมยังไง</summary><p>กำไรต่อหุ้น (EPS) $'+f.eps.toFixed(2)+' × P/E ที่เหมาะสม '+f.fpe.toFixed(1)+' เท่า (สูตรเบนจามิน เกรแฮม: 8.5 + 2 × อัตราโตของกำไร '+f.g.toFixed(1)+'% ต่อปี จำกัดไม่เกิน 25 เท่า) = $'+f.fv.toFixed(2)+' · เป็นการประมาณคร่าวๆ ไม่ใช่คำแนะนำซื้อขาย</p></details>'}
 function anal(r){
   const de=num(r.de),cr=num(r.cr),dy=num(r.dy),dg=num(r.dg),po=num(r.po),pe=num(r.pe);
   const F=[['โอกาสในการเติบโตของธุรกิจ',avg([sc(r.rg,-5,30),sc(r.eg,-5,30)]),'รายได้โต และกำไรต่อหุ้นโต 5 ปี'],
@@ -309,7 +322,7 @@ function anal(r){
   if(num(r.beta)!=null)add('ความผันผวนของราคา',num(r.beta)<=1.2?g:num(r.beta)<=1.6?a:b,num(r.beta)<=1.2?'ผันผวนต่ำ':num(r.beta)<=1.6?'ผันผวนปานกลาง':'ผันผวนสูง','Beta '+num(r.beta).toFixed(2)+' (1 = เท่าตลาด)');
   const fs=avg(F.map(x=>x[1]));
   return '<div class="msc"><div><b>'+(r.munger==null?'–':(num(r.munger)/10).toFixed(2))+'</b><span>MUNGER SCORE</span></div><p>'+esc(r.symbol)+' · คะแนนรวม 5 ปัจจัย '+(fs==null?'–':fs+'/100')+'<br><small>คำนวณจากงบการเงินล่าสุด ไม่ใช่คำแนะนำซื้อขาย</small></p></div>'+
-   '<h3 class="ah">Munger Factors</h3><div class="mf">'+F.map(([t,v,d])=>'<div><div class="mft"><span>'+t+'</span><b>'+(v==null?'–':v)+'</b></div><i style="--w:'+(v||0)+'%;--c:'+(v==null?'#7a828f':v>=60?'var(--grn)':v>=40?'var(--amb)':'var(--red)')+'"></i><small>'+d+'</small></div>').join('')+'</div>'+
+   fvBox(r)+'<h3 class="ah">Munger Factors</h3><div class="mf">'+F.map(([t,v,d])=>'<div><div class="mft"><span>'+t+'</span><b>'+(v==null?'–':v)+'</b></div><i style="--w:'+(v||0)+'%;--c:'+(v==null?'#7a828f':v>=60?'var(--grn)':v>=40?'var(--amb)':'var(--red)')+'"></i><small>'+d+'</small></div>').join('')+'</div>'+
    '<h3 class="ah">Munger Signs</h3><div class="ms">'+S.map(([t,c,v,w])=>'<details style="--c:'+c+'"><summary><span>'+t+'</span><b>'+v+'</b></summary><p>'+esc(w)+'</p></details>').join('')+'</div>';
 }
 const onCard=e=>{
