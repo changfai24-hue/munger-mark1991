@@ -116,7 +116,9 @@ async function route(){armBack();
   if(error){box(head+'<p class="gbad">'+esc(error.message)+'</p><button class="gl" data-out>ออกจากระบบ</button>');return}
   me=data;
   if(!me.member){const p=loadP();if(p.mode==='signup'&&p.name)return viewPhone();return viewProfile()}
-  if(me.active){G.hidden=true;bar();armBack();if(!started){started=true;window.mgStart&&window.mgStart()}return}
+  if(me.active){bar();armBack();if(!started){started=true;window.mgStart&&window.mgStart()}
+    if(!trusted){box(head+'<p class="gid">สวัสดีครับ <b>'+esc(me.member.code||'')+'</b> '+esc(me.member.full_name)+'</p><button class="gp" id="gGo" style="min-height:56px;font-size:18px">เข้าสู่แอป</button><p class="note">แตะเพื่อเข้าใช้งาน ระบบจะถามยืนยันทุกครั้งก่อนออกจากแอปเมื่อกดปุ่มย้อนกลับ</p>');$('#gGo').onclick=()=>{act();G.hidden=true}}
+    else G.hidden=true;return}
   viewMember();
 }
 
@@ -168,7 +170,7 @@ function dbg(m){if(!DBG)return;if(!dbgBox){dbgBox=document.createElement('pre');
   dbgBox.textContent=(new Date().toLocaleTimeString()+' '+m+' | len='+history.length+' st='+JSON.stringify(history.state)+' act='+(navigator.userActivation?navigator.userActivation.hasBeenActive:'?')+'\n'+dbgBox.textContent).slice(0,1500)}
 if(window.navigation)navigation.addEventListener('navigate',e=>dbg('navigate '+e.navigationType+' same='+(e.destination&&e.destination.sameDocument)+' cancel='+e.cancelable));
 addEventListener('pagehide',()=>dbg('pagehide'));
-let trusted=false;const act=()=>{if(leaving||trusted)return;history.pushState({mg:2},'');trusted=true;dbg('push mg2')};
+let trusted=false;const act=()=>{if(leaving||trusted)return;if(navigator.userActivation&&!navigator.userActivation.isActive)return;history.pushState({mg:2},'');trusted=true;dbg('push mg2')};
 function armBack(){if(armed)return;armed=true;keep();if(navigator.userActivation&&navigator.userActivation.isActive)act();['click','pointerup','touchend','keydown'].forEach(t=>addEventListener(t,act,{capture:true,passive:true}));
   addEventListener('popstate',()=>{dbg('popstate');if(leaving){history.back();return}trusted=false;const g=document.getElementById('gask');if(g&&!g.hidden){g.hidden=true;keep();return}
     const ov=[...document.querySelectorAll('.ov')].find(o=>!o.hidden&&o.id!=='gask');if(ov){keep();ask('ต้องการออกจากหน้านี้ไหม?',y=>{if(y)ov.hidden=true},'ออกจากหน้านี้','อยู่ในหน้านี้ต่อ');return}
