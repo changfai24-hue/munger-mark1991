@@ -163,8 +163,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[target="_blank
 let leaving=false,armed=false;
 document.addEventListener('click',e=>{if(e.target.closest('[data-out]'))ask('ยืนยันออกจากระบบ?',async y=>{if(y){leaving=true;await sb.auth.signOut();location.reload()}})});
 const keep=()=>{if(!leaving&&!(history.state&&history.state.mg))history.pushState({mg:1},'')};
-function armBack(){if(armed)return;armed=true;keep();['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,keep,{capture:true,passive:true}));
-  addEventListener('popstate',()=>{if(leaving)return;const g=document.getElementById('gask');if(g&&!g.hidden){g.hidden=true;keep();return}
+let trusted=false;const act=()=>{if(leaving||trusted)return;history.pushState({mg:2},'');trusted=true};
+function armBack(){if(armed)return;armed=true;keep();if(navigator.userActivation&&navigator.userActivation.isActive)act();['click','pointerup','touchend','keydown'].forEach(t=>addEventListener(t,act,{capture:true,passive:true}));
+  addEventListener('popstate',()=>{if(leaving){history.back();return}trusted=false;const g=document.getElementById('gask');if(g&&!g.hidden){g.hidden=true;keep();return}
     const ov=[...document.querySelectorAll('.ov')].find(o=>!o.hidden&&o.id!=='gask');if(ov){keep();ask('ต้องการออกจากหน้านี้ไหม?',y=>{if(y)ov.hidden=true},'ออกจากหน้านี้','อยู่ในหน้านี้ต่อ');return}
     ask('ออกจากเว็บแอปจริงไหม?',y=>{if(y){leaving=true;history.back()}else keep()})});
   addEventListener('beforeunload',e=>{if(!leaving&&window.mgToken){e.preventDefault();e.returnValue=''}})}
