@@ -128,6 +128,9 @@ input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12
 @media(max-width:600px){.card{padding:9px;gap:6px;border-radius:14px}.ct{flex-direction:column;gap:4px}.rk{position:absolute;top:9px;right:8px;font-size:11px}.lg{width:28px;height:28px;border-radius:8px}.tk{font-size:15px}.card .nm,.km{display:none}.pm{flex-direction:column;align-items:flex-start;gap:6px}.ring{width:42px;height:42px}.ring b{width:32px;height:32px;font-size:13px}.pr b{font-size:14px}.pill{font-size:11px;padding:0 6px}.lt{font-size:10px;padding:1px 5px}.st{font-size:12px}.bh h2{font-size:19px}}
 </style>
 <main class="wrap">
+  <section class="feed" id="feed"><div class="bh" style="--c:var(--amb)"><div><h2>📰 แจ้งข่าวล่าสุด · AI คัดข่าว</h2><p>ข่าวดีและข่าวร้ายของหุ้นทั้งตลาด อัปเดตอัตโนมัติทุก 2 นาที · แตะชื่อหุ้นเพื่อดูรายละเอียด</p></div></div>
+    <div class="gt fdt" role="tablist"><button role="tab" aria-selected="true" data-ft="good">📈 ข่าวดี</button><button role="tab" aria-selected="false" data-ft="bad">⚠️ ข่าวร้าย</button></div>
+    <div class="fdl" id="feedL"><p class="note">กำลังโหลดข่าว…</p></div></section>
   <section id="pinS" hidden><div class="bh" style="--c:var(--red)"><div><h2>📌 หุ้นที่ปักหมุด</h2><p>แตะหุ้น แล้วกด “ปักหมุด” เพื่อให้อยู่หน้าแรก</p></div><b id="pinC"></b></div><div class="grid" id="pinG"></div></section>
   <div class="tools"><input id="q" type="search" placeholder="ค้นหาหุ้น เช่น AAPL หรือ Apple" aria-label="ค้นหาหุ้น"></div>
   <div class="bh" id="bh" style="--c:var(--grn)"><div><h2 id="vt">หุ้นเติบโต</h2><p id="vd"></p></div><b id="vc"></b></div>
@@ -153,7 +156,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 </section>
 <footer class="wrap">
   <p><b>เครื่องมือคัดกรอง ไม่ใช่คำแนะนำการลงทุน</b> — ระบบสแกนหุ้นทุกตัวใน NYSE + NASDAQ (รวมหุ้นต่างประเทศ ADR) อัตโนมัติจาก Finnhub วนอัปเดตทั้งวัน จัดกลุ่มเฉพาะบริษัทมูลค่าตลาด 2,000 ล้านดอลลาร์ขึ้นไป “หุ้นซิ่ง” ความเสี่ยงสูง ตรวจสอบเองทุกครั้ง · หุ้นไทย (SET) ยังไม่มีข้อมูล</p>
-  <p>Charlie Munger × MARK1991 · เวอร์ชัน 21</p>
+  <p>Charlie Munger × MARK1991 · เวอร์ชัน 22</p>
 </footer>
 
 <style>
@@ -184,6 +187,11 @@ footer p{margin:0 0 6px;max-width:90ch}
 .nwt{display:flex;flex-wrap:wrap;gap:4px}.nwt span{font-size:11px;font-weight:800;border-radius:8px;padding:2px 7px}.nwt .ng{color:var(--grn);background:color-mix(in srgb,var(--grn) 14%,transparent)}.nwt .nb{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
 .nwl{display:grid;gap:8px}.nwi{border-left:5px solid var(--c);background:var(--bg);border-radius:10px;padding:8px 10px;display:grid;gap:4px}.nwh{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.nwh b{color:var(--c);font-size:13px}.nwh span{font-size:11px;background:var(--card);border-radius:6px;padding:1px 6px}.nwi a,.nwi p{font-size:14px;font-weight:600;margin:0;text-decoration:none;color:var(--ink)}.nwi small{color:var(--mut);font-size:12px}
 @media(max-width:600px){.nwt span{font-size:9.5px;padding:1px 4px}}
+.feed{margin-bottom:18px}.fdt{max-width:420px;margin:0 0 10px}.fdt button{min-height:40px}.fdt [aria-selected=true]{background:var(--night);color:#fff}
+.fdl{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));max-height:520px;overflow:auto}
+.fdi{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-left:5px solid var(--c);border-radius:12px;padding:10px}.fdi p{margin:2px 0;font-size:14px;font-weight:600}.fdi small{color:var(--mut);font-size:12px}
+.fdi .nwh span{background:var(--bg);color:var(--c);font-weight:700}
+.fds{flex:none;min-height:36px;padding:0 10px;background:var(--bg);color:var(--c);font-weight:800;font-size:14px;border-radius:10px}
 .emh{width:56px;height:56px;flex:none}@media(max-width:600px){.emh{width:46px;height:46px}}
 
 </style>
@@ -298,6 +306,12 @@ async function togglePin(sym,btn){const on=pins.has(sym);btn.disabled=true;
 const cl=(v,a,b)=>Math.max(0,Math.min(100,(v-a)/(b-a)*100));
 const avg=a=>{a=a.filter(x=>x!=null&&!isNaN(x));return a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length):null};
 const sc=(v,a,b)=>(v=num(v))==null?null:cl(v,a,b);
+let xRows=[],feedTone='good';
+async function loadFeed(){const box=$('#feedL');if(!box)return;
+  try{const a=await fetch('https://idnyqaexgwqtdwyuwuyl.supabase.co/rest/v1/mg_news?tone=eq.'+feedTone+'&select=symbol,headline,url,source,dt,tags&order=dt.desc&limit=12',{headers:hdr()}).then(r=>r.json());
+    if(!Array.isArray(a))return;
+    const c=feedTone==='good'?'var(--grn)':'var(--red)';
+    box.innerHTML=a.length?a.map(x=>'<div class="fdi" style="--c:'+c+'"><button class="fds" data-fsym="'+esc(x.symbol)+'">'+esc(x.symbol)+'</button><div><div class="nwh">'+(x.tags||[]).map(z=>'<span>'+esc(z)+'</span>').join('')+'</div><p>'+esc(x.headline)+'</p><small>'+esc(x.source||'')+' · '+esc(new Date(x.dt).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+(x.url?' · <a href="'+esc(x.url)+'" target="_blank" rel="noopener">อ่านข่าว</a>':'')+'</small></div></div>').join(''):'<p class="note">ยังไม่มีข่าว ระบบ AI กำลังทยอยเก็บข่าวทั้งตลาด</p>'}catch(e){}}
 function newsTag(r){const g=num(r.news_good),b=num(r.news_bad);if(!g&&!b)return '';
   return '<div class="nwt">'+(g?'<span class="ng">📈 ข่าวดี '+g+'</span>':'')+(b?'<span class="nb">⚠️ ข่าวร้าย '+b+'</span>':'')+'</div>'}
 async function loadNews(sym){const box=$('#newsBox');if(!box)return;box.innerHTML='<p class="note">กำลังโหลดข่าว…</p>';
@@ -348,7 +362,7 @@ function anal(r){
 }
 const onCard=e=>{
   const c=e.target.closest('[data-sym]');if(!c)return;
-  const r=rows.find(x=>x.symbol===c.dataset.sym)||pinRows.find(x=>x.symbol===c.dataset.sym);if(!r)return;
+  const r=rows.find(x=>x.symbol===c.dataset.sym)||pinRows.find(x=>x.symbol===c.dataset.sym)||xRows.find(x=>x.symbol===c.dataset.sym);if(!r)return;
   const [lb,sc]=LBL[r.status]||LBL.nodata;
   const ch=(name,v,good,bad,d=1,u='')=>'<div class="chip '+((v=num(v))==null?'':good?'good':bad?'bad':'')+'">'+name+'<b>'+(v==null?'–':esc(v.toFixed(d))+u)+'</b></div>';
   const de=num(r.de),roe=num(r.roe),pe=num(r.pe),b=num(r.beta);
@@ -363,7 +377,11 @@ const onCard=e=>{
 $('#grid').addEventListener('click',onCard);$('#pinG').addEventListener('click',onCard);
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.mgStart=()=>{stats();load(true);loadPins();setInterval(stats,120000)};
+window.mgStart=()=>{stats();load(true);loadPins();loadFeed();setInterval(()=>{stats();loadFeed()},120000)};
+$('#feed').addEventListener('click',async e=>{const t=e.target.closest('[data-ft]');if(t){feedTone=t.dataset.ft;document.querySelectorAll('[data-ft]').forEach(b=>b.setAttribute('aria-selected',String(b===t)));$('#feedL').innerHTML='<p class="note">กำลังโหลดข่าว…</p>';loadFeed();return}
+  const s=e.target.closest('[data-fsym]');if(!s)return;const sym=s.dataset.fsym;
+  if(!rows.find(x=>x.symbol===sym)&&!pinRows.find(x=>x.symbol===sym)&&!xRows.find(x=>x.symbol===sym)){try{const {data}=await get('select='+COLS+'&symbol=eq.'+encodeURIComponent(sym));if(data&&data[0])xRows.push(data[0])}catch(err){}}
+  const fake=document.createElement('div');fake.dataset.sym=sym;onCard({target:fake})});
 }
 </script>
 <style>
