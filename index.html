@@ -48,7 +48,7 @@ input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12
 .rules{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .rule{display:flex;align-items:center;gap:8px;background:#1b212b;border-radius:99px;padding:6px 12px 6px 8px;font-size:13px}
 .rule i{width:14px;height:14px;border-radius:50%;border:3px solid var(--c);background:var(--night)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}@media(min-width:900px){.stats{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .stat{background:#1b212b;color:#fff;border-radius:14px;padding:10px 12px;border-top:3px solid var(--c);text-align:start;font-weight:400;min-height:0;display:block;border-bottom:3px solid transparent}
 .stat[aria-pressed=true]{background:#2a3240;border-bottom-color:var(--c)}
 .stat b{display:block;font:800 26px Figtree;line-height:1}
@@ -79,6 +79,8 @@ input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12
       <button class="stat" style="--c:var(--grn)" data-v="growth" aria-pressed="true"><b id="nG">–</b><span>หุ้นเติบโต</span></button>
       <button class="stat" style="--c:var(--amb)" data-v="mom" aria-pressed="false"><b id="nM">–</b><span>หุ้นซิ่งรายวัน</span></button>
       <button class="stat" style="--c:var(--blue)" data-v="div" aria-pressed="false"><b id="nD">–</b><span>หุ้นปันผล</span></button>
+      <button class="stat" style="--c:#2fd27a" data-v="good" aria-pressed="false"><b id="nNG">–</b><span>📈 มีข่าวดี</span></button>
+      <button class="stat" style="--c:var(--red)" data-v="bad" aria-pressed="false"><b id="nNB">–</b><span>⚠️ มีข่าวร้าย</span></button>
     </div>
     <div id="bar"><i></i></div>
     <div id="msg" role="status">กำลังโหลดผลสแกน…</div>
@@ -151,7 +153,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 </section>
 <footer class="wrap">
   <p><b>เครื่องมือคัดกรอง ไม่ใช่คำแนะนำการลงทุน</b> — ระบบสแกนหุ้นทุกตัวใน NYSE + NASDAQ (รวมหุ้นต่างประเทศ ADR) อัตโนมัติจาก Finnhub วนอัปเดตทั้งวัน จัดกลุ่มเฉพาะบริษัทมูลค่าตลาด 2,000 ล้านดอลลาร์ขึ้นไป “หุ้นซิ่ง” ความเสี่ยงสูง ตรวจสอบเองทุกครั้ง · หุ้นไทย (SET) ยังไม่มีข้อมูล</p>
-  <p>Charlie Munger × MARK1991 · เวอร์ชัน 20</p>
+  <p>Charlie Munger × MARK1991 · เวอร์ชัน 21</p>
 </footer>
 
 <style>
@@ -179,6 +181,9 @@ footer p{margin:0 0 6px;max-width:90ch}
 .fv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fv div{background:var(--bg);border-radius:12px;padding:10px}.fv span{display:block;font-size:12px;color:var(--mut)}.fv b{font-size:18px}.fv .fvp b{color:var(--c);font-size:24px}
 .fvd summary{cursor:pointer;font-size:13px;color:var(--blue);min-height:32px}.fvd p{margin:4px 0 0;font-size:13px;color:var(--mut)}
 @media(max-width:600px){.fvt{font-size:10px;padding:2px 5px}.fv b{font-size:15px}.fv .fvp b{font-size:19px}}
+.nwt{display:flex;flex-wrap:wrap;gap:4px}.nwt span{font-size:11px;font-weight:800;border-radius:8px;padding:2px 7px}.nwt .ng{color:var(--grn);background:color-mix(in srgb,var(--grn) 14%,transparent)}.nwt .nb{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.nwl{display:grid;gap:8px}.nwi{border-left:5px solid var(--c);background:var(--bg);border-radius:10px;padding:8px 10px;display:grid;gap:4px}.nwh{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.nwh b{color:var(--c);font-size:13px}.nwh span{font-size:11px;background:var(--card);border-radius:6px;padding:1px 6px}.nwi a,.nwi p{font-size:14px;font-weight:600;margin:0;text-decoration:none;color:var(--ink)}.nwi small{color:var(--mut);font-size:12px}
+@media(max-width:600px){.nwt span{font-size:9.5px;padding:1px 4px}}
 .emh{width:56px;height:56px;flex:none}@media(max-width:600px){.emh{width:46px;height:46px}}
 
 </style>
@@ -190,7 +195,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 {
 const API='https://idnyqaexgwqtdwyuwuyl.supabase.co/rest/v1/mg_stocks';
 const KEY='sb_publishable_jHp5PGk_gF-aGcgyyqkDFw_LzgKSwTc';
-const COLS='symbol,name,logo,country,exchange,price,dp,de,roe,nm,gm,cr,eg,pe,beta,dy,mc,rg,r52,r13,po,dg,munger,status,growth,mom,div,nodata,scanned_at,r5,vr,momd,quoted_at';
+const COLS='symbol,name,logo,country,exchange,price,dp,de,roe,nm,gm,cr,eg,pe,beta,dy,mc,rg,r52,r13,po,dg,munger,status,growth,mom,div,nodata,scanned_at,r5,vr,momd,quoted_at,news_good,news_bad,news_last';
 const PAGE=60;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -212,6 +217,8 @@ const V={
  growth:{t:'หุ้นเติบโต',d:'รายได้และกำไรโตเร็ว ROE สูง หนี้ไม่เกินตัว',c:'var(--grn)',q:'growth=not.is.null&order=growth.desc',sc:'growth',km:[['รายได้โต','rg','%',0],['EPS โต 5ปี','eg','%',0],['ROE','roe','%',0]]},
  mom:{t:'หุ้นซิ่งรายวัน',d:'วันทำการล่าสุดบวกแรง 3% ขึ้นไป หรือ 5 วันบวก 8% ขึ้นไป วอลุ่มเข้า · บริษัท 1,000 ล้าน$ ขึ้นไป — เสี่ยงสูง อย่าเมากระแส',c:'var(--amb)',q:'momd=not.is.null&order=momd.desc',sc:'momd',km:[['วันนี้','dp','%',1],['5 วัน','r5','%',0],['วอลุ่ม','vr','×',1]]},
  div:{t:'หุ้นปันผล',d:'ปันผลสูง จ่ายไม่เกินกำลัง ปันผลโตต่อเนื่อง',c:'var(--blue)',q:'div=not.is.null&order=div.desc',sc:'div',km:[['ปันผล','dy','%',1],['Payout','po','%',0],['ปันผลโต 5ปี','dg','%',0]]},
+ good:{t:'หุ้นมีข่าวดี',d:'AI คัดข่าว 7 วันล่าสุด: ลงทุนขนาดใหญ่ ได้สัญญา/พันธมิตร ได้รับอนุมัติ พัฒนาเสร็จ/เปิดตัว ผลประกอบการดี ซื้อหุ้นคืน',c:'var(--grn)',q:'news_good=gt.0&order=news_good.desc,news_last.desc.nullslast',sc:'news_good',km:[['ข่าวดี','news_good','',0],['ข่าวร้าย','news_bad','',0],['มังเกอร์','munger','',0]]},
+ bad:{t:'หุ้นมีข่าวร้าย',d:'AI คัดข่าว 7 วันล่าสุด: ถูกฟ้องร้อง ถูกสอบสวน รัฐบาลควบคุม/แบน เรียกคืนสินค้า ผลประกอบการแย่ ปลดพนักงาน',c:'var(--red)',q:'news_bad=gt.0&order=news_bad.desc,news_last.desc.nullslast',sc:'news_bad',km:[['ข่าวดี','news_good','',0],['ข่าวร้าย','news_bad','',0],['มังเกอร์','munger','',0]]},
  all:{t:'หุ้นทั้งหมด · คะแนนมังเกอร์',d:'บริษัทใหญ่ทั้งตลาด เรียงตามกฎ 3 ข้อ: หนี้ คุณภาพ ราคา',c:'var(--ink)',q:'mc=gte.2000&nodata=is.false&order=munger.desc',sc:'munger',km:[['D/E','de','',2],['ROE','roe','%',0],['P/E','pe','',0]]}
 };
 const LBL={pass:['ผ่านเกณฑ์มังเกอร์','var(--grn)'],watch:['เฝ้าดู','var(--amb)'],out:['ไม่ผ่านกฎหนี้','var(--red)'],nodata:['ไม่มีข้อมูล','#7a828f']};
@@ -226,10 +233,10 @@ async function get(qs,count){
 async function cnt(qs){try{return (await get('select=symbol&limit=1&'+qs,true)).total}catch(e){return null}}
 
 async function stats(){
-  const [all,scan,g,m,d]=await Promise.all([cnt(''),cnt('scanned_at=gt.1971-01-01'),cnt('growth=not.is.null'),cnt('momd=not.is.null'),cnt('div=not.is.null')]);
+  const [all,scan,g,m,d,ng,nb]=await Promise.all([cnt(''),cnt('scanned_at=gt.1971-01-01'),cnt('growth=not.is.null'),cnt('momd=not.is.null'),cnt('div=not.is.null'),cnt('news_good=gt.0'),cnt('news_bad=gt.0')]);
   $('#nAll').textContent=all==null?'–':all.toLocaleString();
   $('#nScan').textContent='สแกนแล้ว '+(scan==null?'–':scan.toLocaleString());
-  $('#nG').textContent=g??'–';$('#nM').textContent=m??'–';$('#nD').textContent=d??'–';
+  $('#nG').textContent=g??'–';$('#nM').textContent=m??'–';$('#nD').textContent=d??'–';$('#nNG').textContent=ng??'–';$('#nNB').textContent=nb??'–';
   if(all&&scan!=null)$('#bar i').style.width=Math.min(100,scan/all*100)+'%';
   try{const {data}=await get('select=scanned_at&order=scanned_at.desc.nullslast&limit=1');if(data[0]&&data[0].scanned_at)$('#msg').textContent='ระบบสแกนอัตโนมัติทั้งตลาด · อัปเดตล่าสุด '+new Date(data[0].scanned_at).toLocaleString('th-TH')+(scan<all?' · รอบแรกกำลังสแกน '+Math.round(scan/all*100)+'%':'')}catch(e){$('#msg').textContent='โหลดสถานะไม่ได้'}
 }
@@ -247,7 +254,7 @@ function card(r,i,k){
    '<div class="pr"><b>'+(num(r.price)==null?'–':esc(num(r.price).toFixed(2)))+'</b>'+(num(r.dp)==null?'':'<span class="pill '+(num(r.dp)>=0?'up':'dn')+'">'+(num(r.dp)>=0?'+':'')+esc(num(r.dp).toFixed(2))+'%</span>')+'</div></div>'+
    '<div class="lights">'+lt('debt','หนี้')+lt('qual','คุณภาพ')+lt('hype','ราคา')+'</div>'+
    '<div class="km">'+C.km.map(([lab,key,u,d])=>'<span>'+lab+'<b>'+esc(f(r[key],d))+(num(r[key])==null?'':u)+'</b></span>').join('')+'</div>'+
-   fvTag(r)+'<div class="st">'+lb+'</div></button>';
+   newsTag(r)+fvTag(r)+'<div class="st">'+lb+'</div></button>';
 }
 function paint(k){$('#grid').innerHTML=rows.length?rows.map((r,i)=>card(r,i,k)).join(''):'<div class="empty">'+(term?'ไม่พบหุ้นที่ค้นหา':'ยังไม่มีหุ้นเข้าเกณฑ์ — ระบบกำลังสแกนรอบแรก ลองใหม่อีกสักครู่')+'</div>'}
 
@@ -291,6 +298,19 @@ async function togglePin(sym,btn){const on=pins.has(sym);btn.disabled=true;
 const cl=(v,a,b)=>Math.max(0,Math.min(100,(v-a)/(b-a)*100));
 const avg=a=>{a=a.filter(x=>x!=null&&!isNaN(x));return a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length):null};
 const sc=(v,a,b)=>(v=num(v))==null?null:cl(v,a,b);
+function newsTag(r){const g=num(r.news_good),b=num(r.news_bad);if(!g&&!b)return '';
+  return '<div class="nwt">'+(g?'<span class="ng">📈 ข่าวดี '+g+'</span>':'')+(b?'<span class="nb">⚠️ ข่าวร้าย '+b+'</span>':'')+'</div>'}
+async function loadNews(sym){const box=$('#newsBox');if(!box)return;box.innerHTML='<p class="note">กำลังโหลดข่าว…</p>';
+  try{const a=await fetch('https://idnyqaexgwqtdwyuwuyl.supabase.co/rest/v1/mg_news?symbol=eq.'+encodeURIComponent(sym)+'&select=headline,url,source,dt,tone,tags&order=dt.desc&limit=20',{headers:hdr()}).then(r=>r.json());
+    if(!$('#newsBox')||!Array.isArray(a))return;
+    if(!a.length){box.innerHTML='<h3 class="ah">ข่าวดี / ข่าวร้าย · AI คัดข่าว</h3><p class="note">ระบบ AI กำลังทยอยเก็บข่าวของหุ้นทั้งตลาด (ข่าว 7 วันล่าสุด) ยังไม่ถึงตัวนี้ ลองใหม่ภายหลังครับ</p>';return}
+    const fl=a.filter(x=>x.tone!=='neutral'),ne=a.filter(x=>x.tone==='neutral').slice(0,Math.max(0,6-fl.length));
+    const g=a.filter(x=>x.tone==='good').length,b=a.filter(x=>x.tone==='bad').length;
+    const L={good:['ข่าวดี','var(--grn)'],bad:['ข่าวร้าย','var(--red)'],neutral:['ข่าวทั่วไป','#7a828f']};
+    box.innerHTML='<h3 class="ah">ข่าวดี / ข่าวร้าย · AI คัดข่าว</h3><p class="note">7 วันล่าสุด · <b style="color:var(--grn)">ข่าวดี '+g+'</b> · <b style="color:var(--red)">ข่าวร้าย '+b+'</b> · ทั้งหมด '+a.length+' ข่าว</p><div class="nwl">'+
+     fl.concat(ne).map(x=>{const [t,c]=L[x.tone]||L.neutral;return '<div class="nwi" style="--c:'+c+'"><div class="nwh"><b>'+t+'</b>'+(x.tags||[]).map(z=>'<span>'+esc(z)+'</span>').join('')+'</div>'+
+      (x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.headline)+'</a>':'<p>'+esc(x.headline)+'</p>')+'<small>'+esc(x.source||'')+' · '+esc(new Date(x.dt).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'</small></div>'}).join('')+
+     '</div><p class="note">AI คัดข่าวจากคำสำคัญในหัวข่าวภาษาอังกฤษ อาจจัดกลุ่มผิดได้ ควรอ่านข่าวต้นฉบับก่อนตัดสินใจ</p>'}catch(e){box.innerHTML='<p class="note">โหลดข่าวไม่สำเร็จ</p>'}}
 function fair(r){const p=num(r.price),pe=num(r.pe);if(!p||pe==null||pe<=0)return null;
   const eps=p/pe,gr=num(r.eg)!=null?num(r.eg):num(r.rg)!=null?num(r.rg):5,g=Math.max(0,Math.min(15,gr)),fpe=Math.min(25,8.5+2*g),fv=eps*fpe;
   return {p,eps,g,fpe,fv,cheap:fv>=p,pct:fv>=p?(fv-p)/fv*100:(p-fv)/fv*100}}
@@ -334,11 +354,11 @@ const onCard=e=>{
   const de=num(r.de),roe=num(r.roe),pe=num(r.pe),b=num(r.beta);
   $('#det').innerHTML='<div class="shh"><div class="id">'+logo(r)+'<div><h2 id="dt">'+esc(r.symbol)+'</h2><div class="note">'+esc(r.name||'')+(r.country?' · '+esc(r.country):'')+(r.exchange?' · '+esc(r.exchange):'')+'</div><b style="color:'+sc+';font-size:13px">'+lb+(r.nodata?'':' · มังเกอร์ '+r.munger+'/100')+'</b></div></div><div style="display:flex;gap:6px"><button class="pinb" data-pin="'+esc(r.symbol)+'" aria-pressed="'+pins.has(r.symbol)+'">'+(pins.has(r.symbol)?'📌 ถอนหมุด':'📌 ปักหมุด')+'</button><button class="x" data-close aria-label="ปิด">✕</button></div></div>'+
    (r.nodata?'<p class="note">ไม่มีข้อมูลงบการเงินของหุ้นตัวนี้</p>':
-   anal(r)+'<h3 class="ah">ตัวเลขสำคัญ</h3><div class="chips">'+ch('หุ้นเติบโต',r.growth,num(r.growth)>=60,false,0,'/100')+ch('หุ้นซิ่งรายวัน',r.momd,false,num(r.momd)>=60,0,'/100')+ch('5 วัน',r.r5,num(r.r5)>0,num(r.r5)<0,1,'%')+ch('วอลุ่ม/ปกติ',r.vr,false,num(r.vr)>=1.5,1,'×')+ch('หุ้นปันผล',r.div,num(r.div)>=60,false,0,'/100')+'</div>'+
+   anal(r)+'<div id="newsBox"></div><h3 class="ah">ตัวเลขสำคัญ</h3><div class="chips">'+ch('หุ้นเติบโต',r.growth,num(r.growth)>=60,false,0,'/100')+ch('หุ้นซิ่งรายวัน',r.momd,false,num(r.momd)>=60,0,'/100')+ch('5 วัน',r.r5,num(r.r5)>0,num(r.r5)<0,1,'%')+ch('วอลุ่ม/ปกติ',r.vr,false,num(r.vr)>=1.5,1,'×')+ch('หุ้นปันผล',r.div,num(r.div)>=60,false,0,'/100')+'</div>'+
    '<div class="chips">'+ch('ราคา ($)',r.price,false,false,2)+ch('วันนี้',r.dp,num(r.dp)>=0,num(r.dp)<0,2,'%')+ch('หนี้ต่อทุน D/E',de,de!=null&&de<=0.5,de!=null&&de>0.5,2)+ch('ROE',roe,roe>=15,roe!=null&&roe<10,1,'%')+ch('กำไรสุทธิ',r.nm,num(r.nm)>=10,num(r.nm)<5,1,'%')+ch('รายได้โต',r.rg,num(r.rg)>=10,num(r.rg)<0,1,'%')+ch('EPS โต 5 ปี',r.eg,num(r.eg)>=10,num(r.eg)<0,1,'%')+ch('P/E',pe,pe>0&&pe<=25,pe!=null&&(pe<=0||pe>40))+ch('ราคา 52 สัปดาห์',r.r52,num(r.r52)>0,num(r.r52)<0,1,'%')+ch('Beta',b,b!=null&&b<=1.2,b>1.6,2)+ch('ปันผล',r.dy,num(r.dy)>=3,false,2,'%')+ch('มูลค่าตลาด (ล้าน $)',r.mc,false,false,0)+'</div>')+
    '<h3 style="font-size:17px">ค้นหาข่าวและโซเชียล</h3><div class="links">'+links(r.symbol)+'</div>'+
    '<p class="note">ราคาอัปเดต '+(r.quoted_at?esc(new Date(r.quoted_at).toLocaleString('th-TH')):'–')+' · งบสแกนล่าสุด '+(r.scanned_at&&r.scanned_at>'1971'?esc(new Date(r.scanned_at).toLocaleString('th-TH')):'–')+' · ไม่ใช่คำแนะนำการลงทุน</p>';
-  lastFocus=document.activeElement;$('#ov').hidden=false;$('#det').querySelector('[data-close]').focus();
+  lastFocus=document.activeElement;$('#ov').hidden=false;loadNews(r.symbol);$('#det').querySelector('[data-close]').focus();
 };
 $('#grid').addEventListener('click',onCard);$('#pinG').addEventListener('click',onCard);
 
