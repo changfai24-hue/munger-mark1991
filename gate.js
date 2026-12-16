@@ -108,7 +108,7 @@ function viewMember(){
     if(error)return msg(errTh(error),true);await route()};
 }
 
-async function route(){
+async function route(){armBack();
   const {data:{session}}=await sb.auth.getSession();
   window.mgToken=session?session.access_token:null;
   if(!session){started=false;return viewAuth(loadP().mode||'login')}
@@ -163,9 +163,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[target="_blank
 let leaving=false,armed=false;
 document.addEventListener('click',e=>{if(e.target.closest('[data-out]'))ask('ยืนยันออกจากระบบ?',async y=>{if(y){leaving=true;await sb.auth.signOut();location.reload()}})});
 const keep=()=>{if(!leaving&&!(history.state&&history.state.mg))history.pushState({mg:1},'')};
-let trusted=false;const act=()=>{if(leaving||trusted)return;history.pushState({mg:2},'');trusted=true};
+const DBG=/debug/.test(location.search);let dbgBox=null;
+function dbg(m){if(!DBG)return;if(!dbgBox){dbgBox=document.createElement('pre');dbgBox.style.cssText='position:fixed;left:4px;bottom:4px;z-index:99;max-width:96vw;max-height:40vh;overflow:auto;margin:0;padding:6px;font:11px monospace;background:#000c;color:#0f0;border-radius:6px;white-space:pre-wrap;pointer-events:none';document.body.append(dbgBox)}
+  dbgBox.textContent=(new Date().toLocaleTimeString()+' '+m+' | len='+history.length+' st='+JSON.stringify(history.state)+' act='+(navigator.userActivation?navigator.userActivation.hasBeenActive:'?')+'\n'+dbgBox.textContent).slice(0,1500)}
+if(window.navigation)navigation.addEventListener('navigate',e=>dbg('navigate '+e.navigationType+' same='+(e.destination&&e.destination.sameDocument)+' cancel='+e.cancelable));
+addEventListener('pagehide',()=>dbg('pagehide'));
+let trusted=false;const act=()=>{if(leaving||trusted)return;history.pushState({mg:2},'');trusted=true;dbg('push mg2')};
 function armBack(){if(armed)return;armed=true;keep();if(navigator.userActivation&&navigator.userActivation.isActive)act();['click','pointerup','touchend','keydown'].forEach(t=>addEventListener(t,act,{capture:true,passive:true}));
-  addEventListener('popstate',()=>{if(leaving){history.back();return}trusted=false;const g=document.getElementById('gask');if(g&&!g.hidden){g.hidden=true;keep();return}
+  addEventListener('popstate',()=>{dbg('popstate');if(leaving){history.back();return}trusted=false;const g=document.getElementById('gask');if(g&&!g.hidden){g.hidden=true;keep();return}
     const ov=[...document.querySelectorAll('.ov')].find(o=>!o.hidden&&o.id!=='gask');if(ov){keep();ask('ต้องการออกจากหน้านี้ไหม?',y=>{if(y)ov.hidden=true},'ออกจากหน้านี้','อยู่ในหน้านี้ต่อ');return}
     ask('ออกจากเว็บแอปจริงไหม?',y=>{if(y){leaving=true;history.back()}else keep()})});
   addEventListener('beforeunload',e=>{if(!leaving&&window.mgToken){e.preventDefault();e.returnValue=''}})}
